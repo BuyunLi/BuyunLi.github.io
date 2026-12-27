@@ -1,0 +1,2 @@
+{%- assign p = include.p -%}
+<b>{{ p.status }}</b>{% if p.venue %}, <i>{{ p.venue }}</i>{% if p.detail %}{% if p.group == "published" %} {% else %}, {% endif %}{{ p.detail }}{% endif %}{% endif %}

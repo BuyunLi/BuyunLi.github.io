@@ -1,0 +1,29 @@
+# Student comments, copied word for word from anonymous end-of-term evaluations.
+# `course` is lehigh or iu. `pull: true` shows a comment in large type.
+sources:
+  lehigh: "SCM 345, Lehigh, Fall 2026"
+  iu: "BUS-K303, Indiana"
+lead: { course: lehigh, text: "In my opinion, he was the best professor that I have had at Lehigh." }
+home: { course: lehigh, text: "Building the models in Excel step by step, instead of only seeing the theory, helped me understand how each method works." }
+groups:
+  - name: "A favorite class at two universities"
+    quotes:
+      - { pull: true, course: lehigh, text: "This was by far my favorite SCM class." }
+      - { pull: true, course: iu, text: "This has been one of my favorite classes at IU." }
+  - name: "Makes hard material clear"
+    quotes:
+      - { pull: true, course: iu, text: "Buyun was always available and had a special ability to articulate Microsoft Excel in simple terms making it easy for the class to understand how things work." }
+      - { course: lehigh, text: "Building the models in Excel step by step, instead of only seeing the theory, helped me understand how each method works. Each session built on the one before it, so the course felt connected from linear programming all the way through forecasting and machine learning." }
+      - { course: lehigh, text: "I like how structured the course was and how the homework did a great job of reinforcing what we learned in class; it really helped me understand the topic and apply it to future projects." }
+      - { course: iu, text: "He was very detailed with his explanations and made sure to walk through everything step by step." }
+  - name: "Shows up for students"
+    quotes:
+      - { pull: true, course: lehigh, text: "I thought this class was going to be my downfall, but it was very manageable all because of him :)" }
+      - { course: lehigh, text: "Prof. Li is a great lecturer and very enthusiastic. His passion for teaching and willingness to help students really helped me to do well in the class. He also is clearly very knowledgeable about the subject and teaches it well." }
+      - { course: iu, text: "Buyun always brought a positive attitude to class and motivated his students to do their best work. He was extremely attentive and answered any questions I had." }
+      - { course: iu, text: "Professor Li was great. He was always super helpful and made the environment so friendly and comfortable." }
+  - name: "Skills that last past the final"
+    quotes:
+      - { pull: true, course: lehigh, text: "I loved this course. Optimization, simulation, and forecasting are all tools I'll use in a supply chain career, and I now feel confident building decision models in Excel." }
+      - { course: lehigh, text: "This class is likely going to be one of (if not the) most applicable course to my future work, out of all the courses I've taken at Lehigh. Tons of practical knowledge from this course." }
+      - { course: iu, text: "I feel like I am really comfortable using excel now and have learned a lot of useful skills from the class." }

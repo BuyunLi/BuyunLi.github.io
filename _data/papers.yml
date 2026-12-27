@@ -1,0 +1,125 @@
+# One entry per paper. `group` is published | review | progress.
+- id: turnaround
+  title: "Capacity Planning for Resource Turnaround Operations"
+  authors: ["Buyun Li", "Vincent W. Slaugh"]
+  group: published
+  theme: service
+  venue: "Manufacturing & Service Operations Management"
+  detail: "28(2), 440⁠–⁠458, 2026. Published online November 2025."
+  status: "Published"
+  takeaway: "Hotels commonly start all room attendants at 8:00\u00A0am. Using data from a large city-center hotel, we find that two morning start times may virtually eliminate guest waiting."
+  abstract: "Many shared resources, such as hotel rooms or rental cars, require cleaning, charging, or some other operation to “turn around” the resources between successive customer uses. We study staffing and shift planning decisions for the turnaround service capacity in order to minimize the sum of customer waiting and staffing costs. Random customer departures, random customer arrivals, and worker shifts with breaks add to the managerial challenge. Using the frameworks of diminishing return submodularity and M-convexity, we demonstrate analytical properties for capacity decisions in three staffing scenarios, including our primary model that focuses on shift planning. We propose a solution heuristic that efficiently provides near-optimal solutions. We illustrate the value of our model for hotel housekeeping operations using data from a large city-center hotel. Reallocating some room attendants to different shift start times, especially later in the day compared to current practice, can effectively eliminate guest waiting after the posted check-in time. Hotels can reduce room attendant idleness and room readiness issues by departing from the common industry practice of all workers starting at 8:00 am. Simply having two shift start times in the morning may virtually eliminate waiting and help in recruiting and retaining workers."
+  links:
+    - { label: "Journal page", url: "https://doi.org/10.1287/msom.2025.0395" }
+    - { label: "Preprint PDF", url: "/files/Capacity_Planning_for_Resource_Turnaround_Operations.pdf" }
+    - { label: "Supplement PDF", url: "/files/Additional_Supplements.pdf" }
+  bibtex: |
+    @article{li2026capacity,
+      title   = {Capacity Planning for Resource Turnaround Operations},
+      author  = {Li, Buyun and Slaugh, Vincent W.},
+      journal = {Manufacturing \& Service Operations Management},
+      volume  = {28},
+      number  = {2},
+      pages   = {440--458},
+      year    = {2026},
+      doi     = {10.1287/msom.2025.0395}
+    }
+  talks:
+    - { year: 2022, event: "POMS Annual Conference", place: "Online" }
+    - { year: 2021, event: "INFORMS Annual Meeting", place: "Anaheim, CA" }
+
+- id: early-pain
+  title: "Does Early Pain Management Pay Off? Evidence on Utilization, Costs, and Surgeries"
+  authors: ["Buyun Li", "Mohammad Zhalechian", "Christopher Chen", "Henry Lee (DO)", "Nick Vaughn (MD)"]
+  group: review
+  theme: pain
+  venue: "Management Science"
+  status: "Reject and resubmit"
+  honor: "Selected to present, 2025 Midwest Health Economics Conference"
+  takeaway: "Using insurance claims, we find that seeing a pain specialist early reduces surgeries, healthcare visits, and costs for patients with new-onset chronic pain. Among patients prescribed opioids, it also lowers the dose."
+  abstract: "Chronic pain is an increasing public health concern that affects an estimated 50 million adults in the United States each year and contributes to substantial healthcare costs and lost productivity. We examine whether early intervention by pain management specialists can reduce surgeries and costs. Leveraging a 2019 pilot program by insurers that eliminated copays and deductibles for three physical therapy sessions for low back pain patients across five states, we implement a novel two-stage model that employs a difference-in-differences (DiD) estimate as an instrumental variable (IV). The first stage estimates the exogenous change in the likelihood of patients receiving early pain management intervention in a DiD framework. The second stage uses the change as an IV for early pain management intervention. We find that early intervention significantly reduces healthcare utilization, costs, surgeries, and opioid reliance for patients with new-onset chronic pain. We validated our findings using insurance claims from a chronic-pain specialist network in Southern California. Our work provides large-scale causal evidence of the value of strategically shifting PM consultation in the care trajectory and underscores the critical need for providers, payers, and policymakers to restructure referral pathways and benefit designs to prioritize timely pain management specialist access."
+  links:
+    - { label: "Preprint PDF (August 2025)", url: "/files/Non-blindPM.pdf" }
+  talks:
+    - { year: 2025, event: "INFORMS Annual Meeting", place: "Atlanta, GA" }
+    - { year: 2025, event: "POMS Annual Conference", place: "Atlanta, GA" }
+    - { year: 2025, event: "Midwest Health Economics Conference", place: "Notre Dame, IN" }
+
+- id: bayesian-scheduling
+  title: "Dynamic Scheduling with Bayesian Updating of Customer Characteristics"
+  authors: ["Buyun Li", "Xiaoshan Peng", "Owen Q. Wu"]
+  group: review
+  theme: service
+  venue: "Production and Operations Management"
+  status: "Major revision"
+  takeaway: "When a manager is still learning what a class of customers is worth, a longer queue makes serving them more attractive, which contrasts with traditional scheduling models."
+  abstract: "In many service industries, decision making about service scheduling often relies on assessing and prioritizing customer needs and value using professional judgment and customer data. Traditional scheduling models assume perfect knowledge of customer service rewards and delay costs, which is unrealistic. This paper considers the optimal scheduling problem in a multi-class queueing system where the system manager learns the reward of serving customers dynamically. We model the scheduling problem as a restless multiarmed bandit (RMAB) problem, with each customer class representing an arm characterized by queue length and the manager’s belief about the reward distribution. We derive the Whittle index for each customer class, and the resulting Whittle index scheduling policy prioritizes the class of customers with the highest Whittle index. We prove that the Whittle index offers an optimal solution for a system with two customer classes—one with perfect information and one with unknown parameters—and show that it is near-optimal for more general settings numerically. Our results show that the incentive to serve a class of customers with unknown rewards increases with service rate, higher belief in rewards, arrival rate and length of wait, which contrasts with traditional models. This finding highlights that as queues grow longer, the priority for serving them increases due to extended busy periods. Furthermore, for a fixed product of service rate and reward, we find that customer classes with higher service rates provide higher incentives for learning. By understanding these dynamics, managers can better allocate resources, ensuring that longer queues, which imply greater potential delays and customer dissatisfaction, are addressed more promptly."
+  links:
+    - { label: "SSRN", url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5126115" }
+    - { label: "Preprint PDF", url: "/files/Optimal_Scheduling_with_Bayesian_Learning.pdf" }
+  bibtex: |
+    @techreport{li2025dynamic,
+      title       = {Dynamic Scheduling with Bayesian Updating of Customer Characteristics},
+      author      = {Li, Buyun and Peng, Xiaoshan and Wu, Owen Q.},
+      institution = {SSRN},
+      type        = {Working paper},
+      number      = {5126115},
+      year        = {2025}
+    }
+  talks:
+    - { year: 2023, event: "INFORMS Annual Meeting", place: "Phoenix, AZ" }
+    - { year: 2023, event: "Purdue Operations Conference", place: "Lafayette, IN" }
+
+- id: restorative-om
+  title: "OM for Restorative Public Health: Challenges in Reversing the Damage of the Opioid Crisis"
+  authors: ["Buyun Li", "Christopher Chen", "Jonathan Helm", "Jorge Mejia", "Mohammad Zhalechian"]
+  group: review
+  theme: pain
+  venue: "Manufacturing & Service Operations Management"
+  detail: "2026 special issue, OM Grand Challenges."
+  status: "Major revision"
+
+- id: nurse-staffing
+  title: "Infection Aware Nurse Staffing Using Random Graphs with Hidden Health Status"
+  authors: ["Buyun Li", "Jonathan Helm", "Kurt Bretthauer"]
+  group: progress
+  theme: staffing
+  status: "In preparation"
+  honor: "Selected to present, 2025 Life Sciences and Healthcare Research Conference"
+  takeaway: "In simulations built on COVID-19 hospital data, we find that managing the number of patients per nurse could cut infection-driven nurse absenteeism by up to 25%. Dedicated infection units also need a fixed group of nurses."
+  abstract: "During outbreaks of infectious diseases, hospitals encounter significant challenges in making well-informed nurse staffing decisions. The dilemma during these outbreaks involves a simultaneous increase in inpatient admissions during disease outbreaks and a notably elevated rate of nurse absenteeism caused by infections. The unobservable nature of nurse infection time, incubation period, and number of nurses infected but yet to show symptoms adds complexity to understanding when and how nurses are infected. Lack of this critical information restricts hospital managers from implementing effective and informed operational strategies and staffing plans, limiting their ability to proactively address the staffing crisis during an outbreak. We develop a dynamic random graph model with hidden nurse health status to examine the interplay between staffing policies and infection transmission dynamics. Our model extends existing random graph frameworks by incorporating nurse health status (healthy, incubation, symptomatic) as a latent variable that is endogenously linked to the evolution of disease transmission networks. Within this framework, we design an estimation procedure that maps nurse characteristics to disease transmission rates across patient-to-nurse, nurse-to-nurse, and community-to-nurse interactions. This approach enables dynamic tracking of infection sources, locations, and timing. Using data from the IU-Health hospital system during the COVID-19 pandemic, we perform counterfactual analyses to assess the effectiveness of mitigation and staffing policies aimed at protecting nurses from infections. We find that hospitals can reduce nurse absenteeism due to infection by up to 25% through improved staffing levels and workload management. Furthermore, when establishing dedicated units for the care of infectious patients, simply isolating infected patients is insufficient; it is crucial to assign a fixed group of nurses exclusively to these patients to minimize cross-infection."
+  links:
+    - { label: "SSRN", url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5325481" }
+    - { label: "Preprint PDF", url: "/files/Infection_Aware_Nurse_Staffing__POM_.pdf" }
+  bibtex: |
+    @techreport{li2025infection,
+      title       = {Infection Aware Nurse Staffing Using Random Graphs with Hidden Health Status},
+      author      = {Li, Buyun and Helm, Jonathan E. and Bretthauer, Kurt M.},
+      institution = {SSRN},
+      type        = {Working paper},
+      number      = {5325481},
+      year        = {2025}
+    }
+  talks:
+    - { year: 2025, event: "POMS Annual Conference", place: "Atlanta, GA" }
+    - { year: 2024, event: "INFORMS Annual Meeting", place: "Seattle, WA" }
+    - { year: 2023, event: "INFORMS Annual Meeting (flash session)", place: "Phoenix, AZ" }
+    - { year: 2023, event: "POMS Annual Conference", place: "Orlando, FL" }
+
+- id: heterogeneous-effects
+  title: "Maximizing Early Pain Management Intervention Effectiveness via Heterogeneous Treatment Effects"
+  authors: ["Buyun Li", "Mohammad Zhalechian", "Christopher Chen"]
+  group: progress
+  theme: pain
+  status: "Work in progress"
+  takeaway: "We find that early intervention helps high-risk patients most: those with severe baseline pain, comorbidities, or prior opioid exposure. We propose referral policies that reflect this."
+  abstract: "Early access to pain management (PM) specialists has been shown to improve outcomes and reduce costs for patients with new-onset chronic pain. In this paper, we examine how to maximize the effectiveness of early intervention by uncovering and embedding heterogeneous treatment effects into referral policy design. Leveraging insurance claims data from both a national insurer pilot program and a chronic-pain specialist network in Southern California, we employ causal machine learning methods to estimate patient-level variation in treatment effects. We find that early PM intervention yields the largest benefits for high-risk patients—those with severe baseline pain, comorbidities, or prior opioid exposure—while effects are more modest for low-risk patients. Building on these findings, we propose referral policies that incorporate heterogeneity into patient triage, enabling payers and providers to prioritize timely specialist access for the patients most likely to benefit. Our study advances both the empirical understanding of early PM intervention and the methodological foundation for precision referral design, offering actionable insights for healthcare systems seeking to optimize outcomes and costs."
+
+- id: optimal-staffing
+  title: "Optimal Nurse Staffing with Infection Awareness: A Random Graph and ML Approach"
+  authors: ["Buyun Li", "Jonathan Helm", "Kurt Bretthauer"]
+  group: progress
+  theme: staffing
+  status: "Work in progress"
+  takeaway: "We combine reinforcement learning with the structure of transmission networks to make nurse scheduling during an outbreak tractable."
+  abstract: "Hospitals face acute staffing challenges during infectious disease outbreaks, as patient surges coincide with elevated nurse absenteeism from infection. Building on the infection-aware disease transmission network model, this paper develops an optimization framework to design optimal nurse staffing strategies under outbreak conditions. We integrate reinforcement learning (RL) with the structural properties of random graph–based transmission networks to overcome the high-dimensional complexity of nurse scheduling decisions. By exploiting network sparsity and clustering patterns, our approach dramatically reduces the state space that the RL algorithm must explore, enabling tractable and efficient policy learning. Using simulation experiments calibrated with data from the IU-Health hospital system during the COVID-19 pandemic, we demonstrate that our approach identifies staffing policies that mitigate infection risks, maintain workforce availability, and improve patient coverage compared to conventional scheduling heuristics. This work advances the methodological frontier of combining network models with machine learning to address epidemic-driven operations challenges and provides actionable insights for hospital managers seeking robust and adaptive staffing strategies."

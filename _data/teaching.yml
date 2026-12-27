@@ -1,0 +1,45 @@
+# Ratings are copied from the official end-of-term reports.
+# `min` must be at or below every score and average in its scale.
+# A course with only one number to show uses `single` instead of `scales`.
+# The item marked `featured: true` is the one shown on the homepage and at the top of the teaching page.
+courses:
+  - code: "SCM 345"
+    title: "Analytics for Supply Chains"
+    school: "Lehigh University"
+    role: "Instructor"
+    terms: "Fall 2026"
+    about: "Optimization, simulation, forecasting, and an introduction to machine learning, built step by step as working decision models in Excel."
+  - code: "BUS-K303"
+    title: "Technology and Business Analytics"
+    school: "Kelley School of Business, Indiana University"
+    role: "Instructor"
+    terms: "Fall 2023, Spring 2024, Fall 2025 (two sections)"
+    about: "Business analytics in Excel, with hands-on projects."
+  - code: "HADM 6070"
+    title: "Hospitality Operations and Consulting"
+    school: "SC Johnson College of Business, Cornell University"
+    role: "Teaching assistant"
+    terms: "Fall 2018"
+    about: "Overall teaching assistant evaluation: 8.9 out of 10."
+
+ratings:
+  - course: "SCM 345, Analytics for Supply Chains"
+    term: "Lehigh University, Fall 2026"
+    short: "SCM 345, Fall 2026"
+    responses: "15 of 19 students responded"
+    scales:
+      - name: "5-point scale"
+        min: 4
+        max: 5
+        benchmark: "Lehigh average"
+        items:
+          - { featured: true, question: "The instructor’s teaching methods contributed to my understanding of the course material.", label: "Teaching methods contributed to my understanding", score: "4.93", avg: "4.38" }
+          - { label: "Responsive to difficulties or questions", score: "4.93", avg: "4.56" }
+          - { label: "Course increased my knowledge of the subject", score: "4.93", avg: "4.60" }
+          - { label: "Gave me constructive feedback", score: "4.87", avg: "4.39" }
+          - { label: "Assignments gave opportunities for participative learning", score: "4.87", avg: "4.47" }
+          - { label: "Presented content in an organized manner", score: "4.80", avg: "4.44" }
+    note: "All six instructor questions from the report."
+  - course: "BUS-K303, Technology and Business Analytics"
+    term: "Indiana University"
+    single: { score: "6.9", max: "7", question: "All things considered, I have benefited from having taken this course." }

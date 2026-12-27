@@ -1,0 +1,56 @@
+---
+title: CV
+kind: cv
+permalink: /cv/
+description: "Curriculum vitae of Buyun Li, Assistant Professor at Lehigh University: appointments, education, papers, talks, awards, and service."
+redirect_from:
+  - /talks/
+  - /resume/
+  - /files/Buyun CV V7.pdf/
+  - /files/cv.pdf/
+---
+{%- assign cv = site.data.cv -%}
+{% include header.html %}
+<main id="main">
+  <div class="stage phead"><h1>Curriculum vitae</h1>
+    <p><a class="btn" href="{{ site.author.cv | relative_url }}">Download CV (PDF)</a></p></div>
+  <div class="stage bands plain-bands">{% include art/bands.svg %}</div>
+  <div class="stage cvbody">{% include art/lanes-4.svg %}<div class="col">
+  <section class="cvsec"><h2><i class="hub" aria-hidden="true"></i>Appointment</h2>{% include cvrows.html rows=cv.appointments %}</section>
+  <section class="cvsec"><h2><i class="hub" aria-hidden="true"></i>Education</h2>{% include cvrows.html rows=cv.education %}</section>
+  <section class="cvsec"><h2><i class="hub" aria-hidden="true"></i>Research interests</h2><ul class="plain ints">{% for r in cv.interests %}<li><b>{{ r.what }}</b><br>{{ r.where }}</li>{% endfor %}</ul></section>
+  <section class="cvsec"><h2><i class="hub" aria-hidden="true"></i>Papers</h2>
+    <ul class="rows">
+      {%- for p in site.data.papers %}
+      <li><span class="when">{{ p.status }}</span><span><a href="{{ '/publications/' | relative_url }}#{{ p.id }}">{{ p.title }}</a><br>{% include authors.html authors=p.authors %}{% if p.venue %}. <i>{{ p.venue }}</i>{% if p.detail %}{% if p.group == "published" %} {% else %}, {% endif %}{{ p.detail }}{% endif %}{% endif %}</span></li>
+      {%- endfor %}
+    </ul>
+  </section>
+  <section class="cvsec"><h2><i class="hub" aria-hidden="true"></i>Fellowships and awards</h2>{% include cvrows.html rows=cv.awards %}</section>
+  <section class="cvsec"><h2><i class="hub" aria-hidden="true"></i>Conference talks</h2>
+    <ul class="rows">
+      {%- capture ys %}{% for p in site.data.papers %}{% for t in p.talks %}{{ t.year }},{% endfor %}{% endfor %}{% endcapture %}
+      {%- assign years = ys | split: "," | uniq | sort | reverse %}
+      {%- for y in years %}
+      {%- assign yn = y | plus: 0 %}
+      <li><span class="when">{{ y }}</span><span>
+        {%- for p in site.data.papers %}{% for t in p.talks %}{% if t.year == yn %}
+        <span class="talk"><b>{{ t.event }}</b>, {{ t.place }}<br>{{ p.title }}</span>
+        {%- endif %}{% endfor %}{% endfor %}
+      </span></li>
+      {%- endfor %}
+    </ul>
+  </section>
+  <section class="cvsec"><h2><i class="hub" aria-hidden="true"></i>Teaching</h2>
+    <ul class="rows">
+      {%- for c in site.data.teaching.courses %}
+      <li><span class="when">{{ c.code }}</span><span><b>{{ c.title }}</b><br>{{ c.role }}, {{ c.school }}. {{ c.terms }}</span></li>
+      {%- endfor %}
+    </ul>
+  </section>
+  <section class="cvsec"><h2><i class="hub" aria-hidden="true"></i>Journal reviewing</h2>
+    <ul class="plain">{% for s in cv.service %}<li>{{ s }}</li>{% endfor %}</ul>
+  </section>
+  <section class="cvsec"><h2><i class="hub" aria-hidden="true"></i>Beyond academia</h2>{% include cvrows.html rows=cv.other %}</section>
+  </div></div>
+</main>
