@@ -1,0 +1,10 @@
+<div class="ctl">
+  {%- if include.a %}
+  <fieldset><legend>{{ include.legend }}</legend><label><input type="radio" name="{{ include.name }}" value="{{ include.a }}" checked><span>{{ include.alabel }}</span></label><label><input type="radio" name="{{ include.name }}" value="{{ include.b }}"><span>{{ include.blabel }}</span></label></fieldset>
+  {%- endif %}
+  <button class="pause" type="button" data-pause aria-pressed="false" aria-label="Pause motion"><i aria-hidden="true"></i></button>
+  <p class="ill">Illustration, not a result from the paper.</p>
+  {%- if include.clock %}
+  <p class="clock" aria-hidden="true"><span data-queue>No one waiting</span><b data-clock>6:40 pm</b></p>
+  {%- endif %}
+</div>

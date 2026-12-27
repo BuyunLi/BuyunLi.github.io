@@ -1,5 +1,0 @@
-<ul class="rows">
-  {%- for r in include.rows %}
-  <li><span class="when">{{ r.when }}</span><span><b>{{ r.what }}</b>{% if r.where %}<br>{{ r.where }}{% endif %}{% if r.place %}, {{ r.place }}{% endif %}</span></li>
-  {%- endfor %}
-</ul>

@@ -1,2 +1,0 @@
-{%- assign q = include.q -%}
-<figure class="{% if q.pull %}pull{% else %}quote{% endif %}"><blockquote><p>“{{ q.text }}”</p></blockquote><figcaption><i class="sch {{ q.course }}"></i>{{ site.data.testimonials.sources[q.course] }}</figcaption></figure>

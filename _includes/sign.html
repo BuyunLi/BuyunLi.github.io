@@ -1,7 +1,0 @@
-{%- assign pub = site.data.papers | where: "group", "published" | first -%}
-<a class="sign" href="{{ '/publications/' | relative_url }}#{{ pub.id }}">
-  <span class="k">Latest publication</span>
-  <span class="t">{{ pub.title }}</span>
-  <span class="v">{{ pub.authors | array_to_sentence_string }}. <i>{{ pub.venue }}</i> {{ pub.detail }}</span>
-  <svg viewBox="0 0 60 60" aria-hidden="true"><path d="M6 30H50M32 11L51 30L32 49" fill="none" stroke="currentColor" stroke-width="9"/></svg>
-</a>
