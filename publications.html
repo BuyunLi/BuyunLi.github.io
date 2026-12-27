@@ -1,0 +1,72 @@
+---
+title: Research
+permalink: /publications/
+description: "Papers by Buyun Li on pain operations management, infection-aware nurse staffing, and service operations, with plain-language findings, abstracts, and preprints."
+redirect_from:
+  - /research/
+  - /publications/2022-work 1/
+  - /publications/2022-work 2/
+  - /publications/2023-paper1/
+  - /publications/2023-paper2/
+  - /publications/2023-paper3/
+  - /publications/2023-paper4/
+---
+<div class="wrap page">
+  <header class="page-head">
+    <h1>Research papers</h1>
+    <p>I work on healthcare operations and service operations, using causal inference on large-scale data, stochastic modeling, and Bayesian learning.</p>
+  </header>
+
+  <div class="filters" role="group" aria-label="Filter papers by topic" hidden>
+    <button type="button" data-filter="all" aria-pressed="true">All papers <span>{{ site.data.papers.size }}</span></button>
+    {%- for t in site.data.themes %}
+    {%- assign n = site.data.papers | where: "theme", t.id %}
+    <button type="button" data-filter="{{ t.id }}" aria-pressed="false">{{ t.name }} <span>{{ n.size }}</span></button>
+    {%- endfor %}
+  </div>
+  <p class="sr" role="status" id="filter-status"></p>
+
+  {%- assign groups = "published:Published|review:Under review and revision|progress:In progress" | split: "|" %}
+  {%- for g in groups %}
+  {%- assign kv = g | split: ":" %}
+  {%- assign ps = site.data.papers | where: "group", kv[0] %}
+  <section class="pgroup" aria-labelledby="g-{{ kv[0] }}">
+    <h2 id="g-{{ kv[0] }}">{{ kv[1] }}</h2>
+    <div>
+      {%- for p in ps %}
+      <article class="paper" id="{{ p.id }}" data-theme="{{ p.theme }}">
+        <p class="paper-status">{% unless p.group == "published" %}<span class="tag tag-{{ p.group }}">{{ p.status }}</span> {% endunless %}{% if p.venue %}<i class="venue-{{ p.group }}">{{ p.venue }}</i>{% endif %}{% if p.detail %}{% if p.group == "published" %} {% else %}, {% endif %}{{ p.detail }}{% endif %}</p>
+        <h3>{{ p.title }}</h3>
+        <p class="paper-authors">{% include authors.html authors=p.authors %}</p>
+        {%- if p.takeaway %}
+        <p class="takeaway">{{ p.takeaway }}</p>
+        {%- endif %}
+        {%- if p.honor %}
+        <p class="paper-honor">{{ p.honor }}</p>
+        {%- endif %}
+        {%- if p.links %}
+        <ul class="paper-links">
+          {%- for l in p.links %}
+          <li><a href="{{ l.url | relative_url }}" aria-label="{{ l.label }}: {{ p.title | escape }}">{{ l.label }}</a></li>
+          {%- endfor %}
+        </ul>
+        {%- endif %}
+        {%- if p.abstract or p.talks or p.bibtex %}
+        <div class="more">
+        {%- if p.abstract %}
+        <details><summary>Abstract</summary><p>{{ p.abstract }}</p></details>
+        {%- endif %}
+        {%- if p.talks %}
+        <details><summary>Talks</summary><ul class="talks">{% for t in p.talks %}<li>{{ t.event }}, {{ t.place }}, {{ t.year }}</li>{% endfor %}</ul></details>
+        {%- endif %}
+        {%- if p.bibtex %}
+        <details class="cite"><summary>Cite</summary><pre tabindex="0"><code>{{ p.bibtex | escape }}</code></pre><button type="button" class="copy" hidden>Copy BibTeX</button></details>
+        {%- endif %}
+        </div>
+        {%- endif %}
+      </article>
+      {%- endfor %}
+    </div>
+  </section>
+  {%- endfor %}
+</div>

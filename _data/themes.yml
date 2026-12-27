@@ -1,0 +1,18 @@
+- id: pain
+  name: "Pain operations management"
+  question: "Who should see a pain specialist, and how soon?"
+  summary: "Using large-scale insurance claims, I measure what early pain management does for patients and costs, then design referral policies that send scarce appointments to the people who gain most."
+  figure: pathway.svg
+  caption: "Schematic: an early referral changes the care pathway."
+- id: staffing
+  name: "Infection-aware nurse staffing"
+  question: "How do you staff a hospital when the staff can get sick too?"
+  summary: "I model how staffing decisions and disease transmission feed each other, including infections no one can see yet, so hospitals can protect nurses and keep units covered during an outbreak."
+  figure: network.svg
+  caption: "Schematic: infection spreads from a patient to nurses, some of it hidden."
+- id: service
+  name: "Service operations and learning"
+  question: "When should staff start work, and which customers should they serve first?"
+  summary: "I build stochastic models for scheduling and shift planning, including systems that learn about their customers, through Bayesian updating, while they serve them."
+  figure: shifts.svg
+  caption: "Schematic: a later second shift keeps attendants cleaning as guests arrive."

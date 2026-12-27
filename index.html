@@ -1,0 +1,78 @@
+---
+redirect_from:
+  - /about/
+  - /about.html
+---
+{%- assign a = site.author -%}
+<section class="hero">
+  <div class="wrap hero-in">
+    <div class="hero-text">
+      <h1>{{ a.name }}</h1>
+      <p class="hero-role">{{ a.role }} of {{ a.department }}<br>{{ a.school }}, {{ a.university }}</p>
+      <p class="hero-line">I study how hospitals and service systems should use scarce capacity: which patients see a specialist first, how to staff nurses through an outbreak, and how to schedule customers while still learning about them.</p>
+      <p class="hero-meth">My methods are causal inference, stochastic modeling, and Bayesian learning. Ph.D., Kelley School of Business, Indiana University, 2026.</p>
+      <p class="hero-links">
+        <a class="btn" href="{{ '/publications/' | relative_url }}">Read my research</a>
+        <a class="btn btn-2" href="{{ a.cv | relative_url }}">Download CV</a>
+      </p>
+      <ul class="inline-links">
+        <li><a href="mailto:{{ a.email }}">{{ a.email }}</a></li>
+        <li><a href="{{ a.scholar }}">Google Scholar</a></li>
+        <li><a href="{{ a.orcid }}">ORCID</a></li>
+      </ul>
+    </div>
+    <div class="hero-photo"><img src="{{ '/images/id.jpg' | relative_url }}" width="677" height="1000" alt="Portrait of Buyun Li" fetchpriority="high"></div>
+  </div>
+</section>
+
+{%- assign pub = site.data.papers | where: "group", "published" | first %}
+<section class="latest" aria-label="Latest publication">
+  <div class="wrap latest-in">
+    <p class="latest-k">Latest publication</p>
+    <div>
+      <h2><a href="{{ '/publications/' | relative_url }}#{{ pub.id }}">{{ pub.title }}</a></h2>
+      <p class="dim">{% include authors.html authors=pub.authors %}. <i>{{ pub.venue }}</i> {{ pub.detail }}</p>
+      <p>{{ pub.takeaway }}</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="h-research">
+  <div class="wrap">
+    <h2 id="h-research">Research</h2>
+    <div class="themes">
+      {%- for t in site.data.themes %}
+      <article class="theme">
+        <figure class="fig">{% capture f %}figures/{{ t.figure }}{% endcapture %}{% include {{ f }} %}<figcaption>{{ t.caption }}</figcaption></figure>
+        <div>
+          <h3>{{ t.name }}</h3>
+          <p class="theme-q">{{ t.question }}</p>
+          <p>{{ t.summary }}</p>
+          {%- assign ps = site.data.papers | where: "theme", t.id %}
+          <ul class="theme-papers">
+            {%- for p in ps %}
+            <li><a href="{{ '/publications/' | relative_url }}#{{ p.id }}">{{ p.title }}</a> <span>{{ p.status }}{% if p.venue %}, <i>{{ p.venue }}</i>{% endif %}</span></li>
+            {%- endfor %}
+          </ul>
+        </div>
+      </article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="band band-ink" aria-labelledby="h-teaching">
+  <div class="wrap teach-tease">
+    <div>
+      <h2 id="h-teaching">Teaching</h2>
+      <figure class="lead-quote">
+        <blockquote><p>{{ site.data.testimonials.home.text }}</p></blockquote>
+        <figcaption>Student comment, {{ site.data.testimonials.sources[site.data.testimonials.home.course] }}</figcaption>
+      </figure>
+    </div>
+    <div class="tease-side">
+      {% include featured-rating.html %}
+      <p><a class="btn btn-inv" href="{{ '/teaching/' | relative_url }}">See ratings and student comments</a></p>
+    </div>
+  </div>
+</section>

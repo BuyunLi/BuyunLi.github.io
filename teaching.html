@@ -1,0 +1,93 @@
+---
+title: Teaching
+permalink: /teaching/
+description: "What students say about learning analytics with Buyun Li: comments and ratings from Lehigh University and Indiana University courses."
+redirect_from:
+  - /teaching/bus-k303/
+  - /teaching/2015-spring-teaching-2/
+---
+{%- assign tm = site.data.testimonials -%}
+<section class="band-ink teach-hero">
+  <div class="wrap teach-tease">
+    <div>
+    <h1>Teaching</h1>
+    <figure class="lead-quote">
+      <blockquote><p>{{ tm.lead.text }}</p></blockquote>
+      <figcaption>Student comment, {{ tm.sources.lehigh }}</figcaption>
+    </figure>
+    <p class="teach-intro">I teach business analytics the way it gets used: we build the model together in class, then students build their own.</p>
+    </div>
+    <div class="tease-side">{% include featured-rating.html %}</div>
+  </div>
+</section>
+
+<div class="wrap page">
+  <section aria-labelledby="h-say">
+    <h2 id="h-say" class="sec">What students say</h2>
+    {%- for g in tm.groups %}
+    <div class="qgroup">
+      <h3>{{ g.name }}</h3>
+      {%- assign pulls = g.quotes | where: "pull", true %}
+      <div class="pulls pulls-{{ pulls.size }}">{% for q in pulls %}{% include quote.html q=q %}{% endfor %}</div>
+      <div class="quotes">
+        {%- for q in g.quotes %}{% unless q.pull %}{% include quote.html q=q %}{% endunless %}{% endfor %}
+      </div>
+    </div>
+    {%- endfor %}
+    <p class="fine">Selected comments from anonymous end-of-term evaluations, quoted word for word.</p>
+  </section>
+
+  <section aria-labelledby="h-ratings">
+    <h2 id="h-ratings" class="sec">Ratings against the average</h2>
+    {%- for r in site.data.teaching.ratings %}
+    <div class="rating">
+      <div class="rating-head">
+        <h3>{{ r.course }}</h3>
+        <p>{{ r.term }}. {{ r.responses }}. {{ r.note }}{% if r.report %} <a href="{{ r.report | relative_url }}">Full report (PDF)</a>{% endif %}</p>
+      </div>
+      <div>
+      {%- for s in r.scales %}
+      {%- assign span = s.max | minus: s.min %}
+      <table class="dots">
+        <caption>
+          <span>{{ s.name }}, axis shows {{ s.min }} to {{ s.max }}</span>
+          <span class="key"><i class="k-me"></i>My course <i class="k-avg"></i>{{ s.benchmark }}</span>
+        </caption>
+        <thead><tr><th scope="col"><span class="sr">Question</span></th><th scope="col" class="plot"><span class="ends"><span>{{ s.min }}</span><span>{{ s.max }}</span></span></th><th scope="col" class="num">Mine</th><th scope="col" class="num">Avg<span class="sr">, {{ s.benchmark }}</span></th></tr></thead>
+        <tbody>
+        {%- for i in s.items %}
+        {%- assign x = i.score | minus: s.min | times: 100.0 | divided_by: span %}
+        {%- assign y = i.avg | minus: s.min | times: 100.0 | divided_by: span %}
+        {%- assign w = x | minus: y | abs %}
+        {%- if x < y %}{% assign lo = x %}{% else %}{% assign lo = y %}{% endif %}
+        <tr>
+          <th scope="row">{{ i.label }}</th>
+          <td class="plot"><div class="track" aria-hidden="true"><i class="bar" style="left:{{ lo }}%;width:{{ w }}%"></i><i class="avg" style="left:{{ y }}%"></i><i class="me" style="left:{{ x }}%"></i></div></td>
+          <td class="num"><b>{{ i.score }}</b></td>
+          <td class="num dim">{{ i.avg }}</td>
+        </tr>
+        {%- endfor %}
+        </tbody>
+      </table>
+      {%- endfor %}
+      </div>
+    </div>
+    {%- endfor %}
+  </section>
+
+  <section aria-labelledby="h-courses">
+    <h2 id="h-courses" class="sec">Courses</h2>
+    <ul class="courses">
+      {%- for c in site.data.teaching.courses %}
+      <li>
+        <p class="course-code">{{ c.code }}</p>
+        <div>
+          <h3>{{ c.title }}</h3>
+          <p class="dim">{{ c.role }}, {{ c.school }}. {{ c.terms }}.</p>
+          <p>{{ c.about }}</p>
+        </div>
+      </li>
+      {%- endfor %}
+    </ul>
+  </section>
+</div>

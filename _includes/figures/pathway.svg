@@ -1,0 +1,18 @@
+<svg viewBox="0 0 320 170" aria-hidden="true" focusable="false">
+  <g fill="none" stroke-width="2">
+    <path class="s-mute" d="M50 118 H112 M144 118 H190 M222 118 H260"/>
+    <path class="s-key" stroke-width="3" d="M38 106 C 52 58, 78 46, 120 46 H266"/>
+  </g>
+  <circle class="f-ink" cx="36" cy="118" r="9"/>
+  <circle class="f-key" cx="128" cy="46" r="9"/>
+  <circle class="f-key" cx="276" cy="46" r="9"/>
+  <g class="f-bg s-mute" stroke-width="2"><circle cx="128" cy="118" r="9"/><circle cx="206" cy="118" r="9"/><circle cx="276" cy="118" r="9"/></g>
+  <g class="t" text-anchor="middle">
+    <text x="36" y="146">Pain</text><text x="36" y="161">begins</text>
+    <text class="t-key" x="128" y="24">Early specialist</text>
+    <text class="t-key" x="262" y="24">Fewer surgeries</text>
+    <text x="128" y="146">Repeat visits</text>
+    <text x="206" y="146">Imaging</text>
+    <text x="276" y="146">Surgery</text>
+  </g>
+</svg>

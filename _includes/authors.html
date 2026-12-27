@@ -1,0 +1,4 @@
+{%- for a in include.authors -%}
+{%- if a == site.author.name -%}<b>{{ a }}</b>{%- else -%}{{ a }}{%- endif -%}
+{%- unless forloop.last -%}{%- if include.authors.size > 2 -%}, {% else %} {% endif -%}{%- if forloop.rindex == 2 -%}and {% endif -%}{%- endunless -%}
+{%- endfor -%}

@@ -1,11 +1,4 @@
-# main links links
 main:
-  - title: "Research"
-    url: /publications/  
-
-  - title: "Teaching"
-    url: /teaching/    
-         
-  - title: "CV"
-    url:   "files/Buyun CV V7.pdf"
-    
+  - { title: "Research", url: /publications/ }
+  - { title: "Teaching", url: /teaching/ }
+  - { title: "CV", url: /cv/ }

@@ -1,0 +1,25 @@
+appointments:
+  - { what: "Assistant Professor", where: "Decision and Technology Analytics, College of Business, Lehigh University", place: "Bethlehem, PA", when: "Jul 2026 – present" }
+education:
+  - { what: "Ph.D. in Business", where: "Kelley School of Business, Indiana University", place: "Bloomington, IN", when: "2020 – 2026" }
+  - { what: "Master of Science", where: "SC Johnson College of Business, Cornell University", place: "Ithaca, NY", when: "2018 – 2020" }
+  - { what: "Bachelor of Administration", where: "School of Business, Economics and Law, University of Queensland", place: "Queensland, Australia", when: "2015 – 2017" }
+  - { what: "Bachelor of Science", where: "Beijing International Studies University", place: "Beijing, China", when: "2013 – 2015" }
+interests:
+  - { what: "Healthcare operations", where: "Chronic pain operations management, infection-aware nurse staffing, empirical healthcare" }
+  - { what: "Service operations and methods", where: "Big data and machine learning, sequential decision-making, stochastic modeling, Bayesian learning" }
+awards:
+  - { what: "Finals list, Midwest Health Economics Conference", when: "2025" }
+  - { what: "Finals list, Life Sciences and Healthcare Research Conference", when: "2025" }
+  - { what: "Ashok and Sarita Soni Fellowship", where: "Kelley School of Business, Indiana University", when: "2023, 2024, 2025" }
+  - { what: "Academic Excellence Scholarship", where: "SC Johnson College of Business, Cornell University" }
+  - { what: "The McLennan Howes Outstanding Honours Scholarship", where: "School of Business, Economics and Law, University of Queensland" }
+  - { what: "Academic Distinction Award", where: "Beijing International Studies University" }
+service:
+  - "Management Science"
+  - "Manufacturing & Service Operations Management"
+  - "Production and Operations Management"
+  - "Health Care Management Science"
+other:
+  - { what: "Co-founder and Chief Operating Officer", where: "Earlybirds (revenue management)", place: "New York", when: "2018 – 2019" }
+  - { what: "Palliative care volunteer", where: "Stars and Rain", place: "Beijing, China", when: "2013 – 2014" }

@@ -1,0 +1,12 @@
+<svg viewBox="0 0 320 190" aria-hidden="true" focusable="false">
+  <rect class="f-pale" x="226" y="24" width="70" height="134"/>
+  <path class="s-mute" fill="none" stroke-width="1.5" stroke-dasharray="4 4" d="M226 24 V158"/>
+  <g class="f-mute"><rect x="24" y="34" width="170" height="8"/><rect x="24" y="46" width="170" height="8"/><rect x="24" y="58" width="170" height="8"/><rect x="24" y="70" width="170" height="8"/></g>
+  <g class="f-ink"><rect x="24" y="108" width="170" height="8"/><rect x="24" y="120" width="170" height="8"/></g>
+  <g class="f-key"><rect x="84" y="132" width="170" height="8"/><rect x="84" y="144" width="170" height="8"/></g>
+  <g class="t">
+    <text x="24" y="26">Everyone starts at 8:00 am</text>
+    <text x="24" y="100">Two start times</text>
+    <text x="296" y="176" text-anchor="end">Guests check in</text>
+  </g>
+</svg>
