@@ -15,7 +15,7 @@ Almost everything is plain text in `_data/`. Edit a file on GitHub, commit, and 
 | Appointment, education, awards, service | `_data/cv.yml` |
 | Title, department, email, profile links | `_config.yml` |
 | The CV PDF | replace `files/Buyun_Li_CV.pdf`, keeping the name |
-| The photo | replace `images/portrait-stage.webp` (black and white, on black, 1354 by 1960 pixels) and `images/id.jpg`. Also remake `images/social-card.png` (1200 by 630), which shows the photo, name, and title when a link is shared |
+| The photo | replace `images/portrait-stage.webp` (in color, on black, 1354 by 1960 pixels) and `images/id.jpg`. Also remake `images/social-card.png` (1200 by 630), which shows the photo, name, and title when a link is shared |
 
 When a paper is accepted, move it to the top of `_data/papers.yml` and set `group: published`, `status: "Published"`, `detail` (volume, issue, pages), and the journal link.
 
