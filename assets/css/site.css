@@ -287,6 +287,9 @@ svg .thin{stroke-width:9.5}
 .rkey .avg{width:6px;height:24px;background:var(--ink);margin-top:-3px}
 .rating{position:relative;margin-top:calc(64*var(--u))}
 .rating>.stn,.courses .stn{position:absolute;left:calc(-80*var(--u) - 24px);top:-8px;width:48px;height:48px;border-width:9px}
+.single{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 28px;margin-top:28px}
+.single b{font-weight:850;font-size:clamp(84px,11.6cqw,180px);line-height:.8;letter-spacing:-.06em}
+.single span{flex:1 1 230px;max-width:23em;font-size:18px;line-height:1.35}.single strong{display:block;font-size:20px;font-weight:750}
 .rating h3{font-size:clamp(24px,2.5cqw,38px);letter-spacing:-.03em}
 .meta{color:var(--mute);font-size:17px;margin-top:6px}.meta a{color:var(--ink);font-weight:650}
 table{width:100%;border-collapse:collapse;margin-top:28px;table-layout:fixed}

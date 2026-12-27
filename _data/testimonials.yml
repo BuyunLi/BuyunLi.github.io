@@ -2,7 +2,7 @@
 # `course` is lehigh or iu. `pull: true` shows a comment in large type.
 sources:
   lehigh: "SCM 345, Lehigh, Fall 2026"
-  iu: "BUS-K303, Indiana, Spring 2023"
+  iu: "BUS-K303, Indiana"
 lead: { course: lehigh, text: "In my opinion, he was the best professor that I have had at Lehigh." }
 home: { course: lehigh, text: "Building the models in Excel step by step, instead of only seeing the theory, helped me understand how each method works." }
 groups:

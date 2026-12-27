@@ -1,5 +1,6 @@
 # Ratings are copied from the official end-of-term reports.
 # `min` must be at or below every score and average in its scale.
+# A course with only one number to show uses `single` instead of `scales`.
 # The item marked `featured: true` is the one shown on the homepage and at the top of the teaching page.
 courses:
   - code: "SCM 345"
@@ -12,7 +13,7 @@ courses:
     title: "Technology and Business Analytics"
     school: "Kelley School of Business, Indiana University"
     role: "Instructor"
-    terms: "Spring 2023, Fall 2023, Fall 2025 (two sections)"
+    terms: "Fall 2023, Spring 2024, Fall 2025 (two sections)"
     about: "Business analytics in Excel, with hands-on projects."
   - code: "HADM 6070"
     title: "Hospitality Operations and Consulting"
@@ -40,26 +41,5 @@ ratings:
           - { label: "Presented content in an organized manner", score: "4.80", avg: "4.44" }
     note: "All six instructor questions from the report."
   - course: "BUS-K303, Technology and Business Analytics"
-    term: "Indiana University, Spring 2023"
-    responses: "15 of 35 students responded"
-    scales:
-      - name: "4-point scale"
-        min: 3
-        max: 4
-        benchmark: "Business school average"
-        items:
-          - { label: "Would recommend this course with this instructor", score: "4.0", avg: "3.5" }
-          - { label: "Motivated me to do my best work", score: "4.0", avg: "3.6" }
-          - { label: "Emphasized student learning and development", score: "4.0", avg: "3.7" }
-          - { label: "Used class time effectively", score: "3.9", avg: "3.4" }
-      - name: "7-point scale"
-        min: 6
-        max: 7
-        benchmark: "Business school average"
-        items:
-          - { label: "I learned a lot in this course", score: "6.9", avg: "6.1" }
-          - { label: "I have benefited from taking this course", score: "6.9", avg: "6.2" }
-          - { label: "Explanations were clear and to the point", score: "6.8", avg: "6.1" }
-          - { label: "Would rate this instructor as outstanding", score: "6.7", avg: "6.2" }
-    note: "Selected questions."
-    report: "/files/BUS-K303_Spring_2023_Evaluation.pdf"
+    term: "Indiana University"
+    single: { score: "6.9", max: "7", question: "All things considered, I have benefited from having taken this course." }

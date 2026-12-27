@@ -36,11 +36,12 @@ redirect_from:
 {%- endfor %}
 </section>
 <div class="stage rest">{% include art/lanes-left.svg cls="run" %}
-  <section aria-labelledby="h-rat"><h2 id="h-rat">Ratings against the average</h2>
+  <section aria-labelledby="h-rat"><h2 id="h-rat">Ratings</h2>
     <ul class="rkey"><li><i class="me"></i>This course</li><li><i class="avg"></i>School average</li></ul>
     {%- for r in site.data.teaching.ratings %}
     <section class="rating"><i class="stn" aria-hidden="true"></i><h3>{{ r.course }}</h3>
-      <p class="meta">{{ r.term }}. {{ r.responses }}. {{ r.note }}{% if r.report %} <a href="{{ r.report | relative_url }}">Full report (PDF)</a>{% endif %}</p>
+      <p class="meta">{{ r.term }}.{% if r.responses %} {{ r.responses }}.{% endif %}{% if r.note %} {{ r.note }}{% endif %}</p>
+      {%- if r.single %}<p class="single"><b>{{ r.single.score }}</b><span><strong>out of {{ r.single.max }}</strong>“{{ r.single.question }}”</span></p>{% endif %}
       {%- for s in r.scales %}
       {%- assign span = s.max | minus: s.min %}
       <table><caption>{{ s.name }}, axis shows {{ s.min }} to {{ s.max }}</caption>
