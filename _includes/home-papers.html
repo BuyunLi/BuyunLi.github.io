@@ -1,0 +1,15 @@
+{%- comment -%} Papers of one theme as stations on its line. The research page has the full list. {%- endcomment -%}
+{%- assign ps = site.data.papers | where: "theme", include.theme -%}
+<ul class="papers">
+{%- for p in ps limit: include.max %}
+{%- assign nx = ps[forloop.index] %}
+<li class="paper {% include kind.html g=p.group %}{% if include.big and p.group == 'published' %} big{% endif %}">
+  {%- unless forloop.last %}<i class="join{% if nx.group == 'progress' %} plan{% endif %}"></i>{% endunless %}<i class="stn"></i>
+  <h4><a href="{{ '/publications/' | relative_url }}#{{ p.id }}">{{ p.title }}</a></h4>
+  {%- if p.takeaway %}<p class="take">{{ p.takeaway }}</p>{% endif %}
+  <p class="ven">{% include venue.html p=p %}</p>
+  <p class="aut">{% include authors.html authors=p.authors %}</p>
+  {%- if p.links %}<p class="lnk">{% for l in p.links %}<a href="{{ l.url | relative_url }}">{{ l.label }}<span class="sr">, {{ p.title }}</span></a>{% endfor %}</p>{% endif %}
+</li>
+{%- endfor %}
+</ul>

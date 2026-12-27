@@ -1,5 +1,0 @@
-{%- for r in site.data.teaching.ratings %}{% for s in r.scales %}{% for i in s.items %}{% if i.featured %}
-<p class="big"><b>{{ i.score }}</b> out of {{ s.max }}</p>
-<p>“{{ i.question }}”</p>
-<p>{{ s.benchmark }}: {{ i.avg }}. {{ r.short }}, {{ r.responses }}.</p>
-{%- endif %}{% endfor %}{% endfor %}{% endfor %}

@@ -1,0 +1,5 @@
+<header class="top"><div class="stage top-in"><a class="brand" href="{{ '/' | relative_url }}"{% if page.url == "/" %} aria-current="page"{% endif %}>{% include art/mark.svg %}<span>{{ site.title }}</span></a>
+  <nav aria-label="Main">
+    {%- for item in site.data.navigation.main %}<a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a>{% endfor %}
+    <button class="pause" type="button" data-pause hidden><i aria-hidden="true"></i><span>Pause motion</span></button>
+  </nav></div></header>

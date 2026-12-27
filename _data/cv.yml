@@ -1,10 +1,11 @@
+# `short` is the wording used on the homepage timeline.
 appointments:
-  - { what: "Assistant Professor", where: "Decision and Technology Analytics, College of Business, Lehigh University", place: "Bethlehem, PA", when: "Jul 2026 – present" }
+  - { what: "Assistant Professor", where: "Decision and Technology Analytics, College of Business, Lehigh University", place: "Bethlehem, PA", short: "Lehigh University, College of Business", when: "Jul 2026 – present" }
 education:
-  - { what: "Ph.D. in Business", where: "Kelley School of Business, Indiana University", place: "Bloomington, IN", when: "2020 – 2026" }
-  - { what: "Master of Science", where: "SC Johnson College of Business, Cornell University", place: "Ithaca, NY", when: "2018 – 2020" }
-  - { what: "Bachelor of Administration", where: "School of Business, Economics and Law, University of Queensland", place: "Queensland, Australia", when: "2015 – 2017" }
-  - { what: "Bachelor of Science", where: "Beijing International Studies University", place: "Beijing, China", when: "2013 – 2015" }
+  - { what: "Ph.D. in Business", where: "Kelley School of Business, Indiana University", place: "Bloomington, IN", short: "Indiana University, Kelley School of Business", when: "2020 – 2026" }
+  - { what: "Master of Science", where: "SC Johnson College of Business, Cornell University", place: "Ithaca, NY", short: "Cornell University, SC Johnson College of Business", when: "2018 – 2020" }
+  - { what: "Bachelor of Administration", where: "School of Business, Economics and Law, University of Queensland", place: "Queensland, Australia", short: "University of Queensland, Australia", when: "2015 – 2017" }
+  - { what: "Bachelor of Science", where: "Beijing International Studies University", place: "Beijing, China", short: "Beijing International Studies University", when: "2013 – 2015" }
 interests:
   - { what: "Healthcare operations", where: "Chronic pain operations management, infection-aware nurse staffing, empirical healthcare" }
   - { what: "Service operations and methods", where: "Big data and machine learning, sequential decision-making, stochastic modeling, Bayesian learning" }

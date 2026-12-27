@@ -1,5 +1,6 @@
 ---
 title: Research
+kind: research
 permalink: /publications/
 description: "Papers by Buyun Li on pain operations management, infection-aware nurse staffing, and service operations, with plain-language findings, abstracts, and preprints."
 redirect_from:
@@ -11,62 +12,54 @@ redirect_from:
   - /publications/2023-paper3/
   - /publications/2023-paper4/
 ---
-<div class="wrap page">
-  <header class="page-head">
+{% include header.html %}
+<main id="main">
+  <div class="stage phead">
     <h1>Research papers</h1>
-    <p>I work on healthcare operations and service operations, using causal inference on large-scale data, stochastic modeling, and Bayesian learning.</p>
-  </header>
-
-  <div class="filters" role="group" aria-label="Filter papers by topic" hidden>
-    <button type="button" data-filter="all" aria-pressed="true">All papers <span>{{ site.data.papers.size }}</span></button>
-    {%- for t in site.data.themes %}
-    {%- assign n = site.data.papers | where: "theme", t.id %}
-    <button type="button" data-filter="{{ t.id }}" aria-pressed="false">{{ t.name }} <span>{{ n.size }}</span></button>
-    {%- endfor %}
+    <p class="lede">I work on healthcare operations and service operations, using causal inference on large-scale data, stochastic modeling, and Bayesian learning.</p>
   </div>
-  <p class="sr" role="status" id="filter-status"></p>
-
-  {%- assign groups = "published:Published|review:Under review and revision|progress:In progress" | split: "|" %}
-  {%- for g in groups %}
-  {%- assign kv = g | split: ":" %}
-  {%- assign ps = site.data.papers | where: "group", kv[0] %}
-  <section class="pgroup" aria-labelledby="g-{{ kv[0] }}">
-    <h2 id="g-{{ kv[0] }}">{{ kv[1] }}</h2>
-    <div>
-      {%- for p in ps %}
-      <article class="paper" id="{{ p.id }}" data-theme="{{ p.theme }}">
-        <p class="paper-status">{% unless p.group == "published" %}<span class="tag tag-{{ p.group }}">{{ p.status }}</span> {% endunless %}{% if p.venue %}<i class="venue-{{ p.group }}">{{ p.venue }}</i>{% endif %}{% if p.detail %}{% if p.group == "published" %} {% else %}, {% endif %}{{ p.detail }}{% endif %}</p>
-        <h3>{{ p.title }}</h3>
-        <p class="paper-authors">{% include authors.html authors=p.authors %}</p>
-        {%- if p.takeaway %}
-        <p class="takeaway">{{ p.takeaway }}</p>
-        {%- endif %}
-        {%- if p.honor %}
-        <p class="paper-honor">{{ p.honor }}</p>
-        {%- endif %}
-        {%- if p.links %}
-        <ul class="paper-links">
-          {%- for l in p.links %}
-          <li><a href="{{ l.url | relative_url }}" aria-label="{{ l.label }}: {{ p.title | escape }}">{{ l.label }}</a></li>
-          {%- endfor %}
-        </ul>
-        {%- endif %}
-        {%- if p.abstract or p.talks or p.bibtex %}
-        <div class="more">
-        {%- if p.abstract %}
-        <details><summary>Abstract</summary><p>{{ p.abstract }}</p></details>
-        {%- endif %}
-        {%- if p.talks %}
-        <details><summary>Talks</summary><ul class="talks">{% for t in p.talks %}<li>{{ t.event }}, {{ t.place }}, {{ t.year }}</li>{% endfor %}</ul></details>
-        {%- endif %}
-        {%- if p.bibtex %}
-        <details class="cite"><summary>Cite</summary><pre tabindex="0"><code>{{ p.bibtex | escape }}</code></pre><button type="button" class="copy" hidden>Copy BibTeX</button></details>
-        {%- endif %}
-        </div>
-        {%- endif %}
-      </article>
-      {%- endfor %}
+  <div class="stage bands">{% include art/bands.svg %}
+    <nav class="band-names" aria-label="Topics"><a class="teach" href="{{ '/teaching/' | relative_url }}">Teaching</a><a class="service" href="#service">Service operations and learning</a><a class="staff" href="#staffing">Infection-aware nurse staffing</a><a class="pain" href="#pain">Pain operations management</a></nav>
+  </div>
+  <div class="stage signrow">{% include art/lanes-4.svg %}<div class="col">
+    <div class="filters" role="group" aria-label="Filter papers by status" hidden>
+      {%- assign n1 = site.data.papers | where: "group", "published" %}{% assign n2 = site.data.papers | where: "group", "review" %}{% assign n3 = site.data.papers | where: "group", "progress" %}
+      <button type="button" data-filter="all" aria-pressed="true">All {{ site.data.papers.size }}</button>
+      <button type="button" class="pub" data-filter="published" aria-pressed="false"><i class="stn"></i>Published {{ n1.size }}</button>
+      <button type="button" class="rev" data-filter="review" aria-pressed="false"><i class="stn"></i>Under review {{ n2.size }}</button>
+      <button type="button" class="wip" data-filter="progress" aria-pressed="false"><i class="stn"></i>In progress {{ n3.size }}</button>
     </div>
-  </section>
+    <p class="sr" role="status" id="filter-status"></p>
+    {% include sign.html %}</div></div>
+
+  {%- for t in site.data.themes %}
+  {%- assign ps = site.data.papers | where: "theme", t.id %}
+  <section class="cat {% if t.id == 'pain' %}t-pain{% elsif t.id == 'staffing' %}t-staff{% else %}t-service{% endif %}" id="{{ t.id }}" aria-labelledby="c-{{ t.id }}"><div class="stage">
+    {%- if t.id == "pain" %}{% include art/lanes-3.svg %}<div class="lead">{% include art/lanes-pain.svg %}
+    {%- elsif t.id == "staffing" %}{% include art/lanes-2.svg %}<div class="lead">{% include art/lanes-staff.svg %}
+    {%- else %}{% include art/lanes-1.svg %}<div class="lead">{% include art/lanes-service.svg %}{% endif %}
+      <div class="col head"><h2 id="c-{{ t.id }}" class="plate">{{ t.name }}</h2><p class="ask">{{ t.question }}</p></div></div>
+    {%- if t.id == "pain" %}{% include art/bend-pain.svg %}{% elsif t.id == "staffing" %}{% include art/bend-staff.svg %}{% else %}{% include art/bend-service.svg %}{% endif %}
+    <div class="col"><p class="none" hidden>No papers with this status on this line.</p>
+      <ul class="papers">
+      {%- for p in ps %}
+      {%- assign nx = ps[forloop.index] %}
+      <li class="paper {% include kind.html g=p.group %}{% if p.group == 'published' %} big{% endif %}{% if forloop.last %} last{% endif %}" id="{{ p.id }}" data-group="{{ p.group }}">
+        <i class="join{% if nx.group == 'progress' %} plan{% endif %}"></i><i class="stn"></i>
+        <h3>{{ p.title }}</h3>
+        <p class="aut">{% include authors.html authors=p.authors %}</p>
+        <p class="ven">{% include venue.html p=p %}{% if p.honor %}<br>{{ p.honor }}{% endif %}</p>
+        {%- if p.takeaway %}<p class="take">{{ p.takeaway }}</p>{% endif %}
+        {%- if p.links %}<p class="lnk">{% for l in p.links %}<a href="{{ l.url | relative_url }}">{{ l.label }}<span class="sr">, {{ p.title }}</span></a>{% endfor %}</p>{% endif %}
+        {%- if p.abstract or p.talks or p.bibtex %}<div class="more">
+          {%- if p.abstract %}<details><summary>Abstract</summary><p>{{ p.abstract }}</p></details>{% endif %}
+          {%- if p.talks %}<details><summary>Talks</summary><ul>{% for k in p.talks %}<li>{{ k.event }}, {{ k.place }}, {{ k.year }}</li>{% endfor %}</ul></details>{% endif %}
+          {%- if p.bibtex %}<details><summary>Cite</summary><pre tabindex="0"><code>{{ p.bibtex | escape }}</code></pre><button type="button" class="copy" hidden>Copy BibTeX</button></details>{% endif %}
+        </div>{% endif %}
+      </li>
+      {%- endfor %}
+      </ul></div>
+  </div></section>
   {%- endfor %}
-</div>
+  <div class="stage tailgap">{% include art/lanes-1.svg %}</div>
+</main>
