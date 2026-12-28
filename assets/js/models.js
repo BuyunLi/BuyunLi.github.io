@@ -21,7 +21,7 @@ function visit(nurse, patient, chance, now, random) {
     nurse.state = 'incubating';
     nurse.until = now + 7;                            // then symptoms start, and the nurse goes off sick
     nurse.caught = true;
-  } else if (contagious && !patient.ill && random() < chance * 1.5) {
+  } else if (contagious && !patient.ill && random() < chance) {
     patient.ill = true;                               // nobody saw it coming
     patient.until = now + 16;
   }

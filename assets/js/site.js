@@ -107,6 +107,7 @@
     this.prewarm = s => { for (let k = 0; k < s * 60; k++) live.step(1 / 60); };
     this.prewarm(12);
     this.seen = () => { on = true; if (paused) refill(); };
+    this.finish = () => { if (on && runs < RUNS) refill(); };
     let said = '';
     this.step = dt => {
       if (dt) { live.step(dt); if (on) batch(4); }
@@ -170,13 +171,14 @@
       day = hotelDay(rooms, starts(+late.value, +start.value), CLEAN); day.enters = [];
       day.ready.map((x, i) => [x.end, i]).filter(x => x[0] < Infinity).sort((a, b) => a[0] - b[0]).forEach(([, i], g) => { day.enters[i] = day.guests[g].enters; });
       outs[0].textContent = `${late.value} of ${CREW}`; outs[1].textContent = time(+start.value); late.setAttribute('aria-valuetext', outs[0].textContent); start.setAttribute('aria-valuetext', outs[1].textContent);
-      const st = day.waiting < 0.25 ? 'No one waits' : `${Math.round(day.waiting)} hours of waiting`; if (status.textContent !== st) status.textContent = st; status.classList.toggle('bad', day.waiting >= 0.25);
+      const w = day.waiting, st = 'Whole day: ' + (w === 0 ? 'no one waits' : w < 1 ? 'under 1 hour' : `${Math.round(w)} h waiting`); if (status.textContent !== st) status.textContent = st; status.classList.toggle('bad', w >= 1);
     };
-    const busiest = () => { let t = END, most = 0; if (day.waiting >= .25) for (let q = 9; q < END; q += .1) { const n = day.guests.filter(g => g.arrives <= q && g.enters > q).length; if (n > most) { most = n; t = q; } } return t; };
+    const busiest = () => { let t = END, most = 0; if (day.waiting) for (let q = 9; q < END; q += .1) { const n = day.guests.filter(g => g.arrives <= q && g.enters > q).length; if (n > most) { most = n; t = q; } } return t; };
     plan();
-    const change = () => { const k = late.value + '/' + start.value; if (k === this.k) return; this.k = k; plan(); played = true; if (paused) hour = busiest(); else { hour = Math.max(11.4, Math.min(hour, 12)); hold = 0; } el.redraw(); };
+    const change = () => { const k = late.value + '/' + start.value; if (k === this.k) return; this.k = k; plan(); played = true; if (paused) hour = busiest(); else { const first = day.guests.find(g => g.enters > g.arrives); hour = first ? Math.max(9, first.arrives - 1.5) : Math.max(11.4, Math.min(hour, 12)); hold = 0; } el.redraw(); };
     this.k = late.value + '/' + start.value; el.addEventListener('input', change); addEventListener('pageshow', change);
     this.seen = () => { if (paused) { while (filled < 99) fill(); el.redraw(); } else if (!played) { played = true; hour = 9; } this.go = true; };
+    this.finish = () => { while (this.go && filled < 99) fill(); };
     const fill = () => { grid[filled] = hotelDay(rooms, starts(8 - Math.floor(filled / 11), times[filled % 11]), CLEAN).waiting; filled++; };
     this.step = dt => {
       if (!dt) return; if (this.go && filled < 99) fill();
@@ -211,14 +213,14 @@
       const g = c.createLinearGradient(0, ground, 0, H); g.addColorStop(0, 'rgba(15,26,48,.1)'); g.addColorStop(1, C.panel); c.fillStyle = g; c.fillRect(0, ground + 1, w, deep);
     };
     // every schedule at once: brighter means less waiting. Click one to try it.
-    const shade = v => { const k = Math.sqrt(clamp(v / 36, 0, 1)), m = (a, b) => Math.round(a + (b - a) * k); return v < 0.25 ? '#ffc46b' : `rgb(${m(196, 32)},${m(116, 46)},${m(66, 80)})`; };
+    const shade = v => { const k = Math.sqrt(clamp(v / 36, 0, 1)), m = (a, b) => Math.round(a + (b - a) * k); return v === 0 ? '#ffc46b' : `rgb(${m(196, 32)},${m(116, 46)},${m(66, 80)})`; };
     let box;
     this.plot = (c, w, H) => {
       const L = 34, R = w - 16, top = 56, bot = H - 52, cw = (R - L) / 11, rh = (bot - top) / 9; box = { L, top, cw, rh };
       label(c, 'All 99 schedules', 16, 20, C.bright); label(c, 'Attendants starting later', 16, 44); label(c, 'Start time', R, H - 10, C.text, 'right');
       for (let i = 0; i < 99; i++) { c.fillStyle = i < filled ? shade(grid[i]) : '#1b2843'; c.beginPath(); c.roundRect(L + (i % 11) * cw + 1, top + Math.floor(i / 11) * rh + 1, cw - 2, rh - 2, 2); c.fill(); }
       const q = (start.value - 8) * 2, p = 8 - late.value; c.strokeStyle = '#fff'; c.lineWidth = 2.5; c.beginPath(); c.roundRect(L + q * cw, top + p * rh, cw, rh, 3); c.stroke();
-      c.strokeStyle = '#fff'; c.lineWidth = 1.5; c.setLineDash([3, 3]); c.beginPath(); c.roundRect(L + 1, top + 8 * rh + 1, cw - 2, rh - 2, 2); c.stroke(); c.setLineDash([]); label(c, 'Everyone at 8:00', L + cw + 8, top + 8.5 * rh + 5, C.bright);
+      c.strokeStyle = '#fff'; c.lineWidth = 1.5; c.setLineDash([3, 3]); c.beginPath(); c.roundRect(L + 1, top + 8 * rh + 1, cw - 2, rh - 2, 2); c.stroke(); c.setLineDash([]); if (p < 8 || !q || q > 5) label(c, 'Everyone at 8:00', L + cw + 8, top + 8.5 * rh + 5, C.bright);
       for (const v of [0, 4, 8]) label(c, String(v), L - 8, top + (8 - v + .5) * rh + 5, C.text, 'right');
       for (const v of [0, 5, 10]) label(c, `${times[v] > 12 ? times[v] - 12 : Math.floor(times[v])}:${times[v] % 1 ? 30 : '00'}`, L + (v + .5) * cw, bot + 18, C.text, v === 10 ? 'right' : v ? 'center' : 'left');
       c.fillStyle = '#ffc46b'; c.fillRect(L, H - 21, 12, 12); label(c, 'No wait', L + 18, H - 10); c.fillStyle = shade(36); c.fillRect(L + 82, H - 21, 12, 12); label(c, 'Long', L + 100, H - 10);
@@ -235,25 +237,28 @@
     let seed = 15, world;
     const fresh = seed => {
       const rs = randomFrom(seed * 977), truth = [0.25, 0.5, 0.75].map(v => clamp(v + (rs() - .5) * .16, .08, .92)); for (let i = 2; i > 0; i--) { const j = Math.floor(rs() * (i + 1)); [truth[i], truth[j]] = [truth[j], truth[i]]; }
-      const side = () => truth.map((v, i) => ({ truth: v, good: 0, bad: 0, queue: 3, i, flash: 0 })), w = { rs, learn: side(), guess: side(), t: 0, next: 0, served: 0, sum: [0, 0] };
+      const side = () => truth.map((v, i) => ({ truth: v, good: 0, bad: 0, queue: 3, i, flash: 0 })), w = { rs, learn: side(), guess: side(), know: side(), t: 0, next: 0, served: 0, sum: [0, 0, 0] };
       // the other manager tries each type once, then never changes the ranking
       w.rank = w.guess.map(k => ({ i: k.i, v: (rs() < k.truth ? 1 : 0) + rs() * .5 })).sort((a, b) => b.v - a.v).map(x => x.i);
       return w;
     };
     const serve = w => {
       const rs = w.rs; w.served++;
-      for (let i = 0; i < 3; i++) if (rs() < .55) for (const s of [w.learn, w.guess]) s[i].queue = Math.min(12, s[i].queue + 1);
+      for (let i = 0; i < 3; i++) if (rs() < .55) for (const s of [w.learn, w.guess, w.know]) s[i].queue = Math.min(12, s[i].queue + 1);
       const a = nextCustomer(w.learn, rs), b = w.guess[w.rank.find(i => w.guess[i].queue > 0)], got = rs() < a.truth;
       a.queue--; got ? a.good++ : a.bad++; a.flash = 1; a.last = got; if (b) b.queue--;
       w.sum[0] += a.truth; w.sum[1] += b ? b.truth : 0;
+      // the best anyone could do: know every true value from the start
+      const c = w.know.filter(k => k.queue > 0).sort((x, y) => y.truth - x.truth)[0]; if (c) { c.queue--; w.sum[2] += c.truth; }
     };
     const say = () => { status.textContent = `Customers served: ${world.served}`; };
     // the chart averages many runs, so one lucky guess does not decide it
     const RUNS = 200, LONG = 120, total = [new Float64Array(LONG), new Float64Array(LONG)]; let runs = 0;
-    const batch = n => { for (; n-- && runs < RUNS; runs++) { const w = fresh(100 + runs), best = Math.max(...w.learn.map(k => k.truth)); for (let i = 0; i < LONG; i++) { serve(w); for (const j of [0, 1]) total[j][i] += w.sum[j] / w.served / best; } } };
+    const batch = n => { for (; n-- && runs < RUNS; runs++) { const w = fresh(100 + runs); for (let i = 0; i < LONG; i++) { serve(w); for (const j of [0, 1]) total[j][i] += w.sum[j] / w.sum[2]; } } };
     world = fresh(seed); for (let i = 0; i < 14; i++) serve(world); say();
     el.querySelector('[data-new]').addEventListener('click', () => { seed++; world = fresh(seed); for (let i = 0; i < (paused ? 160 : 1); i++) serve(world); say(); world.learn.forEach(k => { k.flash = 0; }); el.redraw(); });
     this.seen = () => { if (paused) { while (world.served < 160) serve(world); say(); world.learn.forEach(k => { k.flash = 0; }); batch(RUNS); el.redraw(); } this.go = true; };
+    this.finish = () => { if (this.go) batch(RUNS); };
     this.step = dt => { if (!dt) return; const w = world; if (this.go) batch(4); w.t += dt; for (const k of w.learn) k.flash = Math.max(0, k.flash - dt * 3); if (w.served < 400 && w.t > w.next) { serve(w); say(); w.next = w.t + (w.served < 40 ? .32 : .12); } else if (w.served >= 400 && w.t > w.next + 7) { seed++; world = fresh(seed); } };
     const pdf = (x, a, b) => x <= 0 || x >= 1 ? 0 : Math.exp((a - 1) * Math.log(x) + (b - 1) * Math.log(1 - x));
     this.draw = (c, w, H) => {
@@ -304,7 +309,7 @@
   function kick() { if (!running && !paused) { running = true; last = performance.now(); requestAnimationFrame(tick); } }
   document.addEventListener('visibilitychange', kick);
   const mark = () => all('[data-pause]').forEach(x => { x.hidden = false; x.setAttribute('aria-pressed', paused); x.setAttribute('aria-label', paused ? 'Play motion' : 'Pause motion'); });
-  all('[data-pause]').forEach(b => b.addEventListener('click', () => { paused = !paused; mark(); kick(); })); mark();
+  all('[data-pause]').forEach(b => b.addEventListener('click', () => { paused = !paused; mark(); if (paused) demos.forEach(d => { if (d.o.finish) { d.o.finish(); d.paint(); } }); kick(); })); mark();
   // a finger that lands on a slider while scrolling past should not move it
   all('.panel input[type=range]').forEach(i => { let was = null; i.addEventListener('pointerdown', e => { was = e.pointerType === 'mouse' ? null : i.value; }); i.addEventListener('pointercancel', () => { if (was !== null) { i.value = was; was = null; i.dispatchEvent(new Event('input', { bubbles: true })); } }); });
 

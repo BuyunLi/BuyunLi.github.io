@@ -25,7 +25,7 @@ Pages: `index.html`, `publications.html`, `teaching.html`, `cv.html`. The column
 
 The introduction, the achievements list, and the finding under each model are in `index.html`. Edit them there when a paper moves forward or a finding changes.
 
-The four models are in `assets/js/models.js`, and `assets/js/site.js` draws them. They are illustrations with made-up numbers, not results. "Show the code" on the homepage displays the functions in `models.js` exactly as written there. `images/still-*.webp` are pictures of the models for browsers without JavaScript.
+The four models are in `assets/js/models.js`, and `assets/js/site.js` draws them. They are illustrations, not results. The pain model is set so that an early visit saves about a quarter of visits, close to the paper; the other numbers are made up. "Show the code" on the homepage displays the functions in `models.js` exactly as written there. `images/still-*.webp` are pictures of the models for browsers without JavaScript.
 
 Files from the previous version of the site are still in the repository but are not published. They are listed under `exclude` in `_config.yml`.
 

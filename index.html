@@ -24,7 +24,7 @@ redirect_from:
 
   <article class="model" id="pain">
     <h3>When should a patient in pain see a specialist?</h3>
-    <p class="ask">Drag the white handle. Taller lines mean more health care visits, and the red tips are the visits a specialist saves. Earlier is better.</p>
+    <p class="ask">Drag the white handle. Taller lines mean more health care visits, and the red tips are the visits a specialist saves. In this sketch, an earlier visit saves more.</p>
     <div class="panel pain" data-model="pain">
       <div class="view"><canvas aria-hidden="true"></canvas><img class="still" src="{{ '/images/still-pain.webp' | relative_url }}" alt="Chart of health care visits building up after pain begins and settling after a specialist steps in">
         <span class="tag" aria-hidden="true">Specialist</span>
@@ -32,14 +32,14 @@ redirect_from:
       <canvas data-plot aria-hidden="true"></canvas>
       <div class="ctl">{% include pause.html %}<p class="read">First specialist visit: <output aria-live="off">Month 4</output></p></div>
     </div>
-    <p class="find">Over two years, patients with new chronic pain who saw a specialist early had about 23% fewer visits, 12% lower costs, and 10% fewer surgeries. Among those prescribed opioids, doses were lower too.</p>
+    <p class="find">Over two years, patients with new chronic pain who saw a pain specialist early, within their first six visits, had about 23% fewer visits, 12% lower costs, and 10% fewer surgeries. They were somewhat more likely to be prescribed an opioid, but at lower doses.</p>
     <p class="how">In 2019, insurers in several states made the first few physical therapy visits free, and more patients then saw a specialist early. We use that change to measure what early specialist care does (difference-in-differences with an instrumental variable).</p>
     {% include cite.html id="early-pain" fn="visitsInMonth" %}
   </article>
 
   <article class="model" id="nurses">
     <h3>How do you staff a hospital when the nurses can get sick too?</h3>
-    <p class="ask">Dots are nurses and squares are patients. Red squares are infected patients. An amber nurse is infected but shows no symptoms yet; a red nurse is off sick. Let nurses work both units and watch where it goes.</p>
+    <p class="ask">Dots are nurses and squares are patients. Red squares are infected patients. An amber nurse is infected but shows no symptoms yet; a red nurse is off sick. Let nurses work both units and watch where the infection goes.</p>
     <div class="panel nurses" data-model="nurses">
       <div class="view"><canvas aria-hidden="true"></canvas><img class="still" src="{{ '/images/still-nurses.webp' | relative_url }}" alt="Paths of twelve nurses moving between patients in two hospital units, some of them infected"></div>
       <canvas data-plot aria-hidden="true"></canvas>
@@ -49,7 +49,7 @@ redirect_from:
         <p class="read" data-read>Simulating an outbreak</p></div>
     </div>
     <p class="find">Isolating infected patients is not enough. In simulations built on COVID-19 hospital data, that alone cut nurse infections by about 5%. Giving those patients their own fixed group of nurses cut infection-driven absence by 16%, and the right number of patients per nurse, neither too many nor too few, by up to 25%.</p>
-    <p class="how">We model who meets whom in the hospital and estimate which nurses are infected before they show symptoms (a dynamic random graph model), using data from the IU Health hospital system.</p>
+    <p class="how">We model who meets whom in the hospital and estimate which nurses are infected before they show symptoms (a dynamic random graph model), using data from the IU Health hospital system. The model above is simpler: infection passes only between nurses and patients. The paper also covers spread between nurses and from the community.</p>
     {% include cite.html id="nurse-staffing" fn="visit" %}
   </article>
 
@@ -62,7 +62,7 @@ redirect_from:
       <div class="ctl">{% include pause.html %}
         <label class="slide"><span>Attendants starting later <output aria-live="off">5 of 8</output></span><input type="range" min="0" max="8" value="5" step="1" aria-label="Attendants starting later"></label>
         <label class="slide"><span>Their start time <output aria-live="off">11:30 am</output></span><input type="range" min="8" max="13" value="11.5" step="0.5" aria-label="Their start time"></label>
-        <p class="read"><span data-clock>8:20 pm, no one waiting</span><br><b data-read role="status">No one waits</b></p></div>
+        <p class="read"><span data-clock>8:20 pm, no one waiting</span><br><b data-read role="status">Whole day: no one waits</b></p></div>
     </div>
     <p class="find">Hotels commonly start every room attendant at 8:00 am. With data from a large city-center hotel, we find that two morning start times may virtually eliminate guest waiting.</p>
     <p class="how">A shift planning model with random departures and arrivals, and a heuristic that gets close to the best schedule quickly.</p>
@@ -78,7 +78,7 @@ redirect_from:
       <div class="ctl">{% include pause.html %}<button class="btn" type="button" data-new>Try new customers</button><p class="read" data-read>Customers served: 14</p></div>
     </div>
     <p class="find">When a manager is still learning what a class of customers is worth, a longer queue makes serving them more attractive. In traditional scheduling models, the length of the line often plays no part in who goes first.</p>
-    <p class="how">Each customer type gets a score that updates as the manager learns (a restless bandit with Bayesian updating). The model above uses a simpler standard rule, Thompson sampling, plus a bonus for longer lines.</p>
+    <p class="how">Each customer type gets a score that updates as the manager learns (a restless bandit with Bayesian updating). The model above uses a simpler standard rule, Thompson sampling, plus a small bonus for longer lines. The bonus only tips close calls, so a low-value type can still have the longest line.</p>
     {% include cite.html id="bayesian-scheduling" fn="nextCustomer" %}
   </article>
   <p class="more"><a href="{{ '/publications/' | relative_url }}">All {{ site.data.papers.size }} papers, with abstracts and citations</a></p>
