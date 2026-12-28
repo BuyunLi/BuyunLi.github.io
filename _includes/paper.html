@@ -1,0 +1,14 @@
+{%- assign p = include.p -%}
+<li class="paper" id="{{ p.id }}" data-group="{{ p.group }}">
+  <p class="st">{{ p.status }}{% if p.venue %}, <i>{{ p.venue }}</i>{% if p.detail %}{% if p.group == "published" %} {% else %}, {% endif %}{{ p.detail }}{% endif %}{% endif %}</p>
+  <h3>{{ p.title }}</h3>
+  <p class="aut">{% include authors.html authors=p.authors %}</p>
+  {%- if p.takeaway %}<p class="take">{{ p.takeaway }}</p>{% endif %}
+  {%- if p.honor %}<p class="aut">{{ p.honor }}</p>{% endif %}
+  {%- if p.links %}<p class="lnk">{% for l in p.links %}<a href="{{ l.url | relative_url }}">{{ l.label }}<span class="sr">, {{ p.title }}</span></a>{% endfor %}</p>{% endif %}
+  {%- if p.abstract or p.talks or p.bibtex %}<div class="open">
+    {%- if p.abstract %}<details><summary>Abstract</summary><p>{{ p.abstract }}</p></details>{% endif %}
+    {%- if p.talks %}<details><summary>Talks</summary><ul>{% for k in p.talks %}<li>{{ k.event }}, {{ k.place }}, {{ k.year }}</li>{% endfor %}</ul></details>{% endif %}
+    {%- if p.bibtex %}<details><summary>Cite</summary><pre tabindex="0"><code>{{ p.bibtex | escape }}</code></pre><button type="button" class="copy" hidden>Copy BibTeX</button></details>{% endif %}
+  </div>{% endif %}
+</li>

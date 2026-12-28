@@ -1,0 +1,14 @@
+{%- comment -%} A live demo. kind: wave | trails | hotel. bare=true draws it without controls (research page). {%- endcomment -%}
+{%- if include.kind == "wave" -%}
+<div class="demo wave" data-demo="wave">
+  <canvas aria-hidden="true"></canvas><img class="still" src="{{ '/images/still-wave.webp' | relative_url }}" alt="" loading="lazy">
+  {%- unless include.bare %}
+  <span class="tag" aria-hidden="true">Specialist</span>
+  <input type="range" min="6" max="86" value="16" step="any" aria-label="When the patient sees a specialist, from early to late" aria-valuetext="Early">
+  {%- endunless %}
+</div>
+{%- elsif include.kind == "trails" -%}
+<div class="demo trails" data-demo="trails" data-state="fixed"><canvas aria-hidden="true"></canvas><img class="still" src="{{ '/images/still-trails.webp' | relative_url }}" alt="" loading="lazy"></div>
+{%- else -%}
+<div class="demo hotel" data-demo="hotel" data-state="two"><canvas aria-hidden="true"></canvas><img class="still" src="{{ '/images/still-hotel.webp' | relative_url }}" alt="" loading="lazy"></div>
+{%- endif -%}

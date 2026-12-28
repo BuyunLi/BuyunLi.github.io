@@ -5,87 +5,68 @@ redirect_from:
   - /about.html
 ---
 {%- assign a = site.author -%}
-{%- assign T = site.data.themes -%}
-{%- assign pain = T | where: "id", "pain" | first -%}
-{%- assign staffing = T | where: "id", "staffing" | first -%}
-{%- assign service = T | where: "id", "service" | first -%}
-{%- assign home = site.data.testimonials.home -%}
-{% include header.html %}
-<main id="main">
-  <section class="hero"><div class="stage">
+{%- assign lead = site.data.testimonials.lead -%}
+{%- for r in site.data.teaching.ratings %}{% for s in r.scales %}{% for i in s.items %}{% if i.featured %}{% assign star = i %}{% assign bench = s.benchmark %}{% assign top = s.max %}{% endif %}{% endfor %}{% endfor %}{% endfor -%}
+<section class="slide hero" data-slide>
+  <img src="{{ '/images/portrait-stage.webp' | relative_url }}" width="1354" height="1960" alt="Portrait of {{ a.name }}" fetchpriority="high">
+  <div class="title">
     <h1>{{ a.name }}</h1>
-    <p class="role">{{ a.role }} of {{ a.department }}<br> {{ a.school }}, {{ a.university }}</p>
-    <div class="loop">
-      {% include art/hero-back.svg %}
-      <img src="{{ '/images/portrait.webp' | relative_url }}" width="677" height="1000" alt="Portrait of {{ a.name }}" fetchpriority="high">
-      {% include art/hero-front.svg %}
-      <nav class="line-names" aria-label="Topics"><a class="pain" href="#pain">Pain management</a><a class="staff" href="#staffing">Nurse staffing</a><a class="service" href="#service">Service operations</a><a class="teach" href="#teaching">Teaching</a></nav>
-    </div>
-    <div class="intro"><div class="tab">{% include art/lanes-4.svg %}</div>
-      <p class="lede">I study how hospitals and service systems should use scarce capacity: which patients see a specialist first, how to staff nurses through an outbreak, and how to schedule customers while still learning about them.</p>
-      <p class="meth">My methods are causal inference, stochastic modeling, and Bayesian learning. Ph.D., Kelley School of Business, Indiana University, 2026.</p>
-      <p class="acts"><a class="btn" href="#research">Read my research</a><a class="btn alt" href="{{ a.cv | relative_url }}">Download CV</a><span class="ql"><a href="mailto:{{ a.email }}">{{ a.email }}</a><a href="{{ a.scholar }}">Google Scholar</a><a href="{{ a.orcid }}">ORCID</a></span></p>
-    </div>
-  </div></section>
+    <p>{{ a.role }} of {{ a.department }}<br>{{ a.university }}</p>
+    <button class="play" type="button" data-play hidden>Play as a keynote</button>
+  </div>
+</section>
 
-  <section class="route" aria-labelledby="h-route"><div class="stage">{% include art/lanes-4.svg %}
-    <div class="col">
-      <h2 id="h-route" class="sr">Appointment and education</h2>
-      <i class="hub" aria-hidden="true"></i>
-      <ol>{% for r in site.data.cv.appointments %}<li><p class="yr">{{ r.when }}</p><p class="dg">{{ r.what }}</p><p class="wh">{{ r.short }}</p></li>{% endfor %}{% for r in site.data.cv.education %}<li><p class="yr">{{ r.when }}</p><p class="dg">{{ r.what }}</p><p class="wh">{{ r.short }}</p></li>{% endfor %}</ol>
-      {% include sign.html %}
-    </div></div></section>
+<section class="slide never" data-slide data-lines>
+  <h2><span>Never enough doctors.</span> <span>Never enough nurses.</span> <span>Never enough hours.</span></h2>
+  <p>I study how to use the ones we have.</p>
+</section>
 
-  <section class="res-head" id="research" aria-labelledby="h-research"><div class="stage">{% include art/lanes-4.svg %}
-    <div class="col"><h2 id="h-research">Research</h2>{% include key.html %}</div></div></section>
+<section class="slide show s-wave" id="pain" data-slide aria-labelledby="h-pain">
+  <div class="say"><h2 id="h-pain">When should the specialist step in?</h2>
+    <p>Pain comes in, and visits pile up. Drag the specialist earlier. The faint lines are the visits that never happen.</p></div>
+  {% include demo.html kind="wave" %}
+  {% include ctl.html %}
+</section>
 
-  <section class="theme t-pain" id="pain" aria-labelledby="h-pain" data-sim="pain" data-state="early"><div class="stage">{% include art/lanes-3.svg %}
-    <div class="lead">{% include art/lanes-pain.svg %}<div class="col head">
-      <h3 id="h-pain" class="plate">{{ pain.name }}</h3>
-      <p class="ask">{{ pain.question }}</p></div></div>
-    {% include art/pain.svg %}
-    <div class="mid">{% include art/lanes-pain-in.svg %}<div class="mid-in"><p class="sum">{{ pain.summary }}</p>
-      {% include switch.html name="pain" legend="When is the patient referred?" a="early" alabel="Early" acap="An early referral changes the care pathway." b="late" blabel="Later" bcap="Without an early referral, the patient moves through repeat visits, imaging, and surgery." %}</div></div>
-    {%- assign third = site.data.papers | where: "theme", "pain" %}{% assign third = third[2] %}
-    <div class="line3"><svg class="dia d turn" viewBox="0 0 1440 64" data-draw aria-hidden="true" focusable="false"><path class="base pain" d="M303 -2L303 -0.9A41.9 41.9 0 0 0 344.9 41L745 41"/><path class="line pain" pathLength="1" data-seg="0,.7" d="M303 -2L303 -0.9A41.9 41.9 0 0 0 344.9 41L745 41"/><path class="planned" {% if third.group == "progress" %}stroke-dasharray="16 9" {% endif %}d="M744 41H1083"/></svg>
-      {% include home-papers.html theme="pain" max=3 %}</div>
-  </div></section>
+<section class="slide point" data-slide>
+  <h2>Fewer surgeries.<br>Fewer visits.<br>Lower costs.</h2>
+  <div class="foot"><p>That is what we find in insurance claims when patients with new chronic pain see a pain specialist early.</p>
+  {% include ref.html id="early-pain" %}</div>
+</section>
 
-  <section class="theme t-staff" id="staffing" aria-labelledby="h-staff" data-sim="staff" data-state="fixed"><div class="stage">{% include art/lanes-2.svg %}
-    <div class="gapbar">{% include art/lanes-staff.svg %}</div>
-    <div class="over">{% include art/staffing-wide.svg %}
-      <div class="lead"><div class="tab">{% include art/lanes-staff.svg %}</div><div class="col head">
-        <h3 id="h-staff" class="plate">{{ staffing.name }}</h3>
-        <p class="ask">{{ staffing.question }}</p>
-        <p class="sum">{{ staffing.summary }}</p></div></div>
-      {% include art/staffing-phone.svg %}
-      <div class="panel"><div class="tab2">{% include art/lanes-staff-in.svg %}</div><div class="col">
-        {% include switch.html name="staff" legend="Where do nurses work?" a="fixed" alabel="One unit each" acap="Infection spreads from a patient to nurses, some of it hidden. Here each unit keeps its own nurses." b="float" blabel="Both units" bcap="Infection spreads from a patient to nurses, some of it hidden. Here nurses carry it between units." %}
-        <ul class="legend"><li><i class="n0"></i>Healthy nurse</li><li><i class="n1"></i>Hidden infection</li><li><i class="n2"></i>Sick</li></ul>
-      </div></div></div>
-    <div class="col">{% include home-papers.html theme="staffing" max=2 %}</div>
-  </div></section>
+<section class="slide show s-trails" id="staffing" data-slide aria-labelledby="h-staff">
+  <div class="say"><h2 id="h-staff">Who takes care of the&nbsp;nurses?</h2>
+    <p>Every line of light is a nurse on shift. Red means infected, often before anyone can tell.</p></div>
+  {% include demo.html kind="trails" %}
+  {% include ctl.html name="staff" legend="Where nurses work" a="fixed" alabel="One unit each" b="float" blabel="Both units" %}
+</section>
 
-  <section class="theme t-service" id="service" aria-labelledby="h-service" data-sim="service" data-state="two"><div class="stage">{% include art/lanes-1.svg %}
-    <div class="lead">{% include art/lanes-service.svg %}<div class="col head">
-      <h3 id="h-service" class="plate">{{ service.name }}</h3>
-      <p class="ask">{{ service.question }}</p></div></div>
-    {% include art/service.svg %}
-    <div class="col two">
-      {% include home-papers.html theme="service" max=3 big=true %}
-      <div class="side"><p class="sum">{{ service.summary }}</p>
-        {% include switch.html name="service" legend="When do room attendants start?" a="two" alabel="Two start times" acap="A later second shift keeps attendants cleaning as guests arrive." b="one" blabel="All at 8:00 am" bcap="Here every shift ends before guests arrive, so a late room has no one to clean it." %}
-        <p class="all"><a class="btn" href="{{ '/publications/' | relative_url }}">See all papers</a></p></div>
-    </div></div></section>
+<section class="slide figure" data-slide>
+  <h2><span class="pre">Up to</span> <b>25%</b> <span class="post">less infection-driven nurse&nbsp;absence.</span></h2>
+  <div class="foot"><p>In simulations built on <span class="nb">COVID-19</span> hospital data, the change came from setting the right number of patients per nurse: neither too many nor too few.</p>
+  {% include ref.html id="nurse-staffing" %}</div>
+</section>
 
-  <section class="teach" id="teaching" aria-labelledby="h-teach">
-    <div class="stage">{% include art/flare-home.svg %}</div>
-    <div class="field"><div class="stage">
-      <h2 id="h-teach">Teaching</h2>
-      <figure class="say"><blockquote><p>“{{ home.text }}”</p></blockquote><figcaption>Student comment, {{ site.data.testimonials.sources[home.course] }}</figcaption></figure>
-      {% include scale.html %}
-      <p><a class="btn" href="{{ '/teaching/' | relative_url }}">See ratings and student comments</a></p>
-    </div></div>
-    <div class="stage">{% include art/flare-home-up.svg %}</div>
-  </section>
-</main>
+<section class="slide show s-hotel" id="service" data-slide aria-labelledby="h-service">
+  <div class="say"><h2 id="h-service">Your room is ready.</h2>
+    <p>Each window lights up when its room is clean. Now start everyone at 8:00&nbsp;am and watch the front door.</p></div>
+  {% include demo.html kind="hotel" %}
+  {% include ctl.html name="hotel" legend="When room attendants start" a="two" alabel="Two start times" b="one" blabel="Everyone at 8:00" clock=true %}
+</section>
+
+<section class="slide point" data-slide>
+  <h2>Two start times.<br>Almost no waiting.</h2>
+  <div class="foot"><p>Hotels commonly start every room attendant at 8:00&nbsp;am. Using data from a large city-center hotel, we find that two morning start times may virtually eliminate guest waiting.</p>
+  {% include ref.html id="turnaround" %}
+  <p class="more"><a href="{{ '/publications/' | relative_url }}">See all {{ site.data.papers.size }} papers</a></p></div>
+</section>
+
+<section class="slide omt" data-slide><h2>One more thing.</h2></section>
+
+<section class="slide light teach" id="teaching" data-slide aria-labelledby="h-teach">
+  <h2 id="h-teach">I teach.</h2>
+  <blockquote><p>“{{ lead.text }}”</p></blockquote>
+  <p class="src">Student comment, {{ site.data.testimonials.sources[lead.course] }}</p>
+  <div class="nums"><p><b>{{ star.score }}</b><span>out of {{ top }}, for teaching methods that helped students understand</span></p><p class="vs"><b>{{ star.avg }}</b><span>{{ bench }}</span></p></div>
+  <p class="more"><a href="{{ '/teaching/' | relative_url }}">Hear it from the students</a></p>
+</section>
