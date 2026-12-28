@@ -1,5 +1,6 @@
-# One entry per paper. `group` is published | review | progress.
+# One entry per paper. `model` is the section of the homepage where its model runs. `group` is published | review | progress.
 - id: turnaround
+  model: hotels
   title: "Capacity Planning for Resource Turnaround Operations"
   authors: ["Buyun Li", "Vincent W. Slaugh"]
   group: published
@@ -29,6 +30,7 @@
     - { year: 2021, event: "INFORMS Annual Meeting", place: "Anaheim, CA" }
 
 - id: early-pain
+  model: pain
   title: "Does Early Pain Management Pay Off? Evidence on Utilization, Costs, and Surgeries"
   authors: ["Buyun Li", "Mohammad Zhalechian", "Christopher Chen", "Henry Lee (DO)", "Nick Vaughn (MD)"]
   group: review
@@ -46,6 +48,7 @@
     - { year: 2025, event: "Midwest Health Economics Conference", place: "Notre Dame, IN" }
 
 - id: bayesian-scheduling
+  model: learning
   title: "Dynamic Scheduling with Bayesian Updating of Customer Characteristics"
   authors: ["Buyun Li", "Xiaoshan Peng", "Owen Q. Wu"]
   group: review
@@ -80,6 +83,7 @@
   status: "Major revision"
 
 - id: nurse-staffing
+  model: nurses
   title: "Infection Aware Nurse Staffing Using Random Graphs with Hidden Health Status"
   authors: ["Buyun Li", "Jonathan Helm", "Kurt Bretthauer"]
   group: progress
