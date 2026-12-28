@@ -92,7 +92,7 @@ main>h1{font-size:clamp(36px,4vw,56px)}main>h1+.big{margin-top:16px}main>h1+p .b
 @media (max-width:979px){
   .page{display:block;max-width:820px}.side{position:static;height:auto;padding:22px 0 0;overflow:visible}
   .id{display:flex;align-items:flex-end;gap:20px}.photo{width:clamp(112px,27vw,170px);margin-top:clamp(12px,3.4vw,22px);flex:none}.name{margin-top:0;font-size:clamp(33px,8.6vw,52px)}.role{margin-top:7px;font-size:16px}
-  .side nav{flex-direction:row;flex-wrap:wrap;gap:0 22px;margin-top:18px;border-block:1px solid var(--rule);padding:5px 0}.side nav a{padding:8px 0}.sub{display:none}.side .reach{display:flex;flex-wrap:wrap;gap:0 22px;margin:0;padding:10px 0 0}
+  .side nav{flex-direction:row;flex-wrap:wrap;gap:0 clamp(13px,5.4vw,22px);margin-top:18px;border-block:1px solid var(--rule);padding:5px 0}.side nav a{padding:8px 0}.sub{display:none}.side .reach{display:flex;flex-wrap:wrap;gap:0 22px;margin:0;padding:10px 0 0}
   .body{padding-top:30px}
 }
 @media (max-width:640px){
