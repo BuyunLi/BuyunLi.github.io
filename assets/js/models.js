@@ -8,9 +8,9 @@ function visitsInMonth(month, specialist) {
 
   if (month < specialist) return build(month);
 
-  // once a specialist steps in, visits settle back down
-  const peak = build(specialist);
-  return 0.04 + (peak - 0.04) * Math.exp(-(month - specialist) / 2.7);
+  // once a specialist steps in, about a quarter of those visits stop being needed
+  const settled = 1 - Math.exp(-(month - specialist) / 2.7);
+  return build(month) * (1 - 0.25 * settled);
 }
 
 /* 2. Nurses. What can happen each time a nurse sees a patient. */
@@ -57,7 +57,7 @@ function nextCustomer(types, random) {
   for (const type of types) {
     if (type.queue === 0) continue;
 
-    // draw a plausible value from what we believe so far: wide beliefs get explored
+    // Thompson sampling: draw a plausible value from what we believe so far
     const value = sampleBeta(1 + type.good, 1 + type.bad, random);
 
     // a longer line makes serving that type more attractive

@@ -24,45 +24,45 @@ redirect_from:
 
   <article class="model" id="pain">
     <h3>When should a patient in pain see a specialist?</h3>
-    <p class="ask">Drag the white handle. The faint red lines are the visits an earlier appointment avoids.</p>
+    <p class="ask">Drag the white handle. Taller lines mean more health care visits, and the red tips are the visits a specialist saves. Earlier is better.</p>
     <div class="panel pain" data-model="pain">
       <div class="view"><canvas aria-hidden="true"></canvas><img class="still" src="{{ '/images/still-pain.webp' | relative_url }}" alt="Chart of health care visits building up after pain begins and settling after a specialist steps in">
         <span class="tag" aria-hidden="true">Specialist</span>
-        <input type="range" min="2" max="21" value="4" step="any" aria-label="When the patient first sees a specialist"></div>
+        <input type="range" min="2" max="21" value="4" step="any" autocomplete="off" aria-label="When the patient first sees a specialist"></div>
       <canvas data-plot aria-hidden="true"></canvas>
-      <div class="ctl">{% include pause.html %}<p class="read">First specialist visit: <output>Month 4</output></p></div>
+      <div class="ctl">{% include pause.html %}<p class="read">First specialist visit: <output aria-live="off">Month 4</output></p></div>
     </div>
-    <p class="find">Patients with new chronic pain who see a specialist early have fewer surgeries, fewer visits, and lower costs. Among those prescribed opioids, doses are lower too.</p>
-    <p class="how">We compare insurance claims before and after insurers dropped copays in five states, using a difference-in-differences estimate as an instrument.</p>
+    <p class="find">Over two years, patients with new chronic pain who saw a specialist early had about 23% fewer visits, 12% lower costs, and 10% fewer surgeries. Among those prescribed opioids, doses were lower too.</p>
+    <p class="how">In 2019, insurers in several states made the first few physical therapy visits free, and more patients then saw a specialist early. We use that change to measure what early specialist care does (difference-in-differences with an instrumental variable).</p>
     {% include cite.html id="early-pain" fn="visitsInMonth" %}
   </article>
 
   <article class="model" id="nurses">
     <h3>How do you staff a hospital when the nurses can get sick too?</h3>
-    <p class="ask">Each line is a nurse moving between patients. Amber means infected but not showing it yet. Let nurses work both units and watch where it goes.</p>
+    <p class="ask">Dots are nurses and squares are patients. Red squares are infected patients. An amber nurse is infected but shows no symptoms yet; a red nurse is off sick. Let nurses work both units and watch where it goes.</p>
     <div class="panel nurses" data-model="nurses">
       <div class="view"><canvas aria-hidden="true"></canvas><img class="still" src="{{ '/images/still-nurses.webp' | relative_url }}" alt="Paths of twelve nurses moving between patients in two hospital units, some of them infected"></div>
       <canvas data-plot aria-hidden="true"></canvas>
       <div class="ctl">{% include pause.html %}
         <fieldset><legend>Where nurses work</legend><label><input type="radio" name="policy" value="one" checked><span>One unit each</span></label><label><input type="radio" name="policy" value="both"><span>Both units</span></label></fieldset>
-        <label class="slide"><span>Infection chance per visit <output>30%</output></span><input type="range" min="5" max="60" value="30" step="5"></label>
-        <p class="read" data-read>Simulating a shift</p></div>
+        <label class="slide"><span>Infection chance per visit <output aria-live="off">20%</output></span><input type="range" min="10" max="60" value="20" step="5" aria-label="Infection chance per visit"></label>
+        <p class="read" data-read>Simulating an outbreak</p></div>
     </div>
-    <p class="find">Isolating infected patients is not enough. They also need a fixed group of nurses. In simulations built on COVID-19 hospital data, the right number of patients per nurse could cut infection-driven absence by up to 25%.</p>
-    <p class="how">A dynamic random graph model in which each nurse’s health is hidden, estimated with data from the IU Health hospital system.</p>
+    <p class="find">Isolating infected patients is not enough. In simulations built on COVID-19 hospital data, that alone cut nurse infections by about 5%. Giving those patients their own fixed group of nurses cut infection-driven absence by 16%, and the right number of patients per nurse, neither too many nor too few, by up to 25%.</p>
+    <p class="how">We model who meets whom in the hospital and estimate which nurses are infected before they show symptoms (a dynamic random graph model), using data from the IU Health hospital system.</p>
     {% include cite.html id="nurse-staffing" fn="visit" %}
   </article>
 
   <article class="model" id="hotels">
     <h3>When should hotel room attendants start work?</h3>
-    <p class="ask">A window lights up when its room is clean. Click any square in the grid to try that schedule, then watch the front door.</p>
+    <p class="ask">A window lights up when its room is clean. Pick the dashed square in the grid to start everyone at 8:00, then watch the line at the front door.</p>
     <div class="panel hotel" data-model="hotel">
       <div class="view"><canvas aria-hidden="true"></canvas><img class="still" src="{{ '/images/still-hotel.webp' | relative_url }}" alt="Hotel front at dusk, with a lit window for every room that is clean"></div>
       <canvas data-plot aria-hidden="true"></canvas>
       <div class="ctl">{% include pause.html %}
-        <label class="slide"><span>Attendants starting later <output>4 of 8</output></span><input type="range" min="0" max="8" value="4" step="1"></label>
-        <label class="slide"><span>Their start time <output>10:30 am</output></span><input type="range" min="8" max="13" value="10.5" step="0.5"></label>
-        <p class="read"><span data-clock>6:50 pm, no one waiting outside</span><br><b data-read>No one waits</b></p></div>
+        <label class="slide"><span>Attendants starting later <output aria-live="off">5 of 8</output></span><input type="range" min="0" max="8" value="5" step="1" aria-label="Attendants starting later"></label>
+        <label class="slide"><span>Their start time <output aria-live="off">11:30 am</output></span><input type="range" min="8" max="13" value="11.5" step="0.5" aria-label="Their start time"></label>
+        <p class="read"><span data-clock>8:20 pm, no one waiting</span><br><b data-read role="status">No one waits</b></p></div>
     </div>
     <p class="find">Hotels commonly start every room attendant at 8:00 am. With data from a large city-center hotel, we find that two morning start times may virtually eliminate guest waiting.</p>
     <p class="how">A shift planning model with random departures and arrivals, and a heuristic that gets close to the best schedule quickly.</p>
@@ -71,14 +71,14 @@ redirect_from:
 
   <article class="model" id="learning">
     <h3>Which customer comes first when you are still learning what they are worth?</h3>
-    <p class="ask">Each curve is the manager’s belief about one type of customer. It sharpens with every customer served. The dashed line is the truth, which the manager can’t see. The chart compares that with ranking the types once, on a first guess. A lucky guess can keep up.</p>
+    <p class="ask">The dots are customers in line. Each curve is what the manager believes about one type, and it sharpens with every customer served. The dashed line is the true value, which the manager can’t see. The chart compares learning with ranking the types once, on a first guess.</p>
     <div class="panel learning" data-model="learning">
       <div class="view"><canvas aria-hidden="true"></canvas><img class="still" src="{{ '/images/still-learning.webp' | relative_url }}" alt="Three belief curves, each narrowing around the true value of one customer type"></div>
       <canvas data-plot aria-hidden="true"></canvas>
-      <div class="ctl">{% include pause.html %}<button class="btn" type="button" data-new>Try new customers</button><p class="read" data-read>14 customers served</p></div>
+      <div class="ctl">{% include pause.html %}<button class="btn" type="button" data-new>Try new customers</button><p class="read" data-read>Customers served: 14</p></div>
     </div>
-    <p class="find">When a manager is still learning what a class of customers is worth, a longer queue makes serving them more attractive. Traditional scheduling models say otherwise.</p>
-    <p class="how">A restless multi-armed bandit with Bayesian updating. We derive the index that ranks each class. The version here is a much simpler one.</p>
+    <p class="find">When a manager is still learning what a class of customers is worth, a longer queue makes serving them more attractive. In traditional scheduling models, the length of the line often plays no part in who goes first.</p>
+    <p class="how">Each customer type gets a score that updates as the manager learns (a restless bandit with Bayesian updating). The model above uses a simpler standard rule, Thompson sampling, plus a bonus for longer lines.</p>
     {% include cite.html id="bayesian-scheduling" fn="nextCustomer" %}
   </article>
   <p class="more"><a href="{{ '/publications/' | relative_url }}">All {{ site.data.papers.size }} papers, with abstracts and citations</a></p>
