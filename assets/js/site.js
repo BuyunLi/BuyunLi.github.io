@@ -279,7 +279,7 @@
       const L = 16, R = w - 16, top = 76, bot = H - 34, X = i => L + i / (LONG - 1) * (R - L), Y = v => bot - (v - .5) / .5 * (bot - top);
       label(c, `Value earned, average of ${runs} runs`, L, 20, C.bright);
       c.fillStyle = '#fff'; c.fillRect(L, 37, 12, 3); label(c, 'Learns', L + 18, 44); c.fillStyle = '#8393b5'; c.fillRect(L + 84, 37, 12, 3); label(c, 'Guesses once', L + 102, 44);
-      c.strokeStyle = '#5b6d95'; c.lineWidth = 1; c.setLineDash([3, 4]); c.beginPath(); c.moveTo(L, top + .5); c.lineTo(R, top + .5); c.stroke(); c.setLineDash([]); label(c, 'Best possible', R, top + 18, C.text, 'right');
+      c.strokeStyle = '#5b6d95'; c.lineWidth = 1; c.setLineDash([3, 4]); c.beginPath(); c.moveTo(L, top + .5); c.lineTo(R, top + .5); c.stroke(); c.setLineDash([]); label(c, 'Best possible', R, top - 7, C.text, 'right');
       c.strokeStyle = C.line; c.beginPath(); c.moveTo(L, bot + .5); c.lineTo(R, bot + .5); c.stroke(); label(c, '50%', R, bot - 7, C.text, 'right');
       if (runs) for (const j of [1, 0]) { c.beginPath(); total[j].forEach((v, i) => c.lineTo(X(i), Y(v / runs))); c.strokeStyle = j ? '#8393b5' : '#fff'; c.lineWidth = 2.5; c.lineJoin = 'round'; c.stroke(); }
       label(c, 'Customers served', L, H - 12); label(c, String(LONG), R, H - 12, C.text, 'right');
