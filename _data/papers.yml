@@ -1,5 +1,6 @@
-# One entry per paper. `group` is published | review | progress.
+# One entry per paper. `model` is the section of the homepage where its model runs. `group` is published | review | progress.
 - id: turnaround
+  model: hotels
   title: "Capacity Planning for Resource Turnaround Operations"
   authors: ["Buyun Li", "Vincent W. Slaugh"]
   group: published
@@ -29,6 +30,7 @@
     - { year: 2021, event: "INFORMS Annual Meeting", place: "Anaheim, CA" }
 
 - id: early-pain
+  model: pain
   title: "Does Early Pain Management Pay Off? Evidence on Utilization, Costs, and Surgeries"
   authors: ["Buyun Li", "Mohammad Zhalechian", "Christopher Chen", "Henry Lee (DO)", "Nick Vaughn (MD)"]
   group: review
@@ -36,7 +38,7 @@
   venue: "Management Science"
   status: "Reject and resubmit"
   honor: "Selected to present, 2025 Midwest Health Economics Conference"
-  takeaway: "Using insurance claims, we find that seeing a pain specialist early reduces surgeries, healthcare visits, and costs for patients with new-onset chronic pain. Among patients prescribed opioids, it also lowers the dose."
+  takeaway: "Using insurance claims, we find that seeing a pain specialist early reduces surgeries, healthcare visits, and costs for patients with new-onset chronic pain. Early patients are somewhat more likely to be prescribed an opioid, but at lower doses."
   abstract: "Chronic pain is an increasing public health concern that affects an estimated 50 million adults in the United States each year and contributes to substantial healthcare costs and lost productivity. We examine whether early intervention by pain management specialists can reduce surgeries and costs. Leveraging a 2019 pilot program by insurers that eliminated copays and deductibles for three physical therapy sessions for low back pain patients across five states, we implement a novel two-stage model that employs a difference-in-differences (DiD) estimate as an instrumental variable (IV). The first stage estimates the exogenous change in the likelihood of patients receiving early pain management intervention in a DiD framework. The second stage uses the change as an IV for early pain management intervention. We find that early intervention significantly reduces healthcare utilization, costs, surgeries, and opioid reliance for patients with new-onset chronic pain. We validated our findings using insurance claims from a chronic-pain specialist network in Southern California. Our work provides large-scale causal evidence of the value of strategically shifting PM consultation in the care trajectory and underscores the critical need for providers, payers, and policymakers to restructure referral pathways and benefit designs to prioritize timely pain management specialist access."
   links:
     - { label: "Preprint PDF (August 2025)", url: "/files/Non-blindPM.pdf" }
@@ -46,6 +48,7 @@
     - { year: 2025, event: "Midwest Health Economics Conference", place: "Notre Dame, IN" }
 
 - id: bayesian-scheduling
+  model: learning
   title: "Dynamic Scheduling with Bayesian Updating of Customer Characteristics"
   authors: ["Buyun Li", "Xiaoshan Peng", "Owen Q. Wu"]
   group: review
@@ -80,6 +83,7 @@
   status: "Major revision"
 
 - id: nurse-staffing
+  model: nurses
   title: "Infection Aware Nurse Staffing Using Random Graphs with Hidden Health Status"
   authors: ["Buyun Li", "Jonathan Helm", "Kurt Bretthauer"]
   group: progress

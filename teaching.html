@@ -9,37 +9,36 @@ redirect_from:
   - /assets/class eval 2023 fall.pdf/
 ---
 {%- assign tm = site.data.testimonials -%}
-<section class="slide loud">
-  <h1 class="sr">Teaching</h1>
-  <figure><blockquote><p>“{{ tm.lead.text }}”</p></blockquote><figcaption>Student comment, {{ tm.sources[tm.lead.course] }}</figcaption></figure>
-</section>
-<section class="ratings" aria-labelledby="h-rat"><h2 id="h-rat" class="sr">Ratings</h2>
+<h1>Teaching</h1>
+<p class="big">I teach business analytics the way it gets used: we build the model together in class, then students build their own.</p>
+<section class="lead-quote"><blockquote><p>“{{ tm.lead.text }}”</p></blockquote><p class="meta">Student comment, {{ tm.sources[tm.lead.course] }}</p></section>
+<section aria-labelledby="h-rat"><h2 id="h-rat">Ratings</h2>
 {%- for r in site.data.teaching.ratings %}
-  {%- if r.scales %}{% for s in r.scales %}
-  {%- for i in s.items %}{% if i.featured %}
-  <div class="big"><p class="n"><b>{{ i.score }}</b><span>out of {{ s.max }}</span></p><p class="q">“{{ i.question }}”</p><p class="av">{{ s.benchmark }}: {{ i.avg }}</p></div>
-  {%- endif %}{% endfor %}
-  <table><caption>{{ r.course }}. {{ r.term }}. {{ r.responses }}. {{ r.note }}</caption>
-    <thead><tr><th scope="col"><span class="sr">Question</span></th><th scope="col">Out of {{ s.max }}</th><th scope="col">{{ s.benchmark }}</th></tr></thead>
-    <tbody>{% for i in s.items %}<tr><th scope="row">{{ i.label }}</th><td class="me">{{ i.score }}</td><td>{{ i.avg }}</td></tr>{% endfor %}</tbody></table>
-  {%- endfor %}{% endif %}
+  <h3>{{ r.course }}</h3>
   {%- if r.single %}
-  <div class="big two"><p class="n"><b>{{ r.single.score }}</b><span>out of {{ r.single.max }}</span></p><p class="q">“{{ r.single.question }}”</p><p class="av">{{ r.course }}. {{ r.term }}.</p></div>
+  <p class="single"><b>{{ r.single.score }}</b> <span>out of {{ r.single.max }}. “{{ r.single.question }}”<br><span class="meta">{{ r.term }}</span></span></p>
   {%- endif %}
-{%- endfor %}
-</section>
-<section class="voices" aria-labelledby="h-say"><h2 id="h-say">In their words.</h2>
-{%- for g in tm.groups %}
-  {%- assign pulls = g.quotes | where: "pull", true %}
-  <section class="grp"><h3>{{ g.name }}</h3>
-    {%- for q in pulls %}<figure class="pull"><blockquote><p>“{{ q.text | replace: "'", "’" }}”</p></blockquote><figcaption>{{ tm.sources[q.course] }}</figcaption></figure>{% endfor %}
-    <div class="rest">{% for q in g.quotes %}{% unless q.pull %}<figure><blockquote><p>“{{ q.text | replace: "'", "’" }}”</p></blockquote><figcaption>{{ tm.sources[q.course] }}</figcaption></figure>{% endunless %}{% endfor %}</div>
-  </section>
-{%- endfor %}
-  <p class="fine">Selected comments from anonymous end-of-term evaluations, quoted word for word.</p>
-</section>
-<section class="spec" aria-labelledby="h-crs"><h2 id="h-crs" class="huge">What I teach.</h2>
-  {%- for c in site.data.teaching.courses %}
-  <div class="row"><h3>{{ c.code }}</h3><div><p><b>{{ c.title }}</b><br>{{ c.role }}, {{ c.school }}. {{ c.terms }}.</p><p>{{ c.about }}</p></div></div>
+  {%- for s in r.scales %}
+  {%- assign span = s.max | minus: s.min %}
+  <p class="meta">{{ r.term }}. {{ r.responses }}. {{ r.note }}</p>
+  <table class="rate"><thead><tr><th scope="col"><span class="sr">Question</span></th><th scope="col" class="plot"><span class="ends"><span>{{ s.min }}</span><span>{{ s.max }}</span></span></th><th scope="col">This course</th><th scope="col">{{ s.benchmark }}</th></tr></thead><tbody>
+  {%- for i in s.items %}
+  {%- assign x = i.score | minus: s.min | times: 100.0 | divided_by: span %}{% assign y = i.avg | minus: s.min | times: 100.0 | divided_by: span %}{% assign w = x | minus: y %}
+  <tr><th scope="row">{{ i.label }}</th><td class="plot"><div class="trk" aria-hidden="true"><i class="bar" style="left:{{ y }}%;width:{{ w }}%"></i><i class="avg" style="left:{{ y }}%"></i><i class="me" style="left:{{ x }}%"></i></div></td><td class="me">{{ i.score }}</td><td>{{ i.avg }}</td></tr>
   {%- endfor %}
+  </tbody></table>
+  <p class="meta">Axis shows {{ s.min }} to {{ s.max }} on a {{ s.name }}. Bars run from the {{ s.benchmark }} to this course.</p>
+  {%- endfor %}
+{%- endfor %}
+</section>
+<section class="voices" aria-labelledby="h-say"><h2 id="h-say">What students say</h2>
+{%- for g in tm.groups %}
+  <section class="grp"><h3>{{ g.name }}</h3>{% for q in g.quotes %}{% if q.pull %}<figure class="pull"><blockquote><p>“{{ q.text | replace: "'", "’" }}”</p></blockquote><figcaption class="meta">{{ tm.sources[q.course] }}</figcaption></figure>{% endif %}{% endfor %}
+  <div class="rest">{% for q in g.quotes %}{% unless q.pull %}<figure class=""><blockquote><p>“{{ q.text | replace: "'", "’" }}”</p></blockquote><figcaption class="meta">{{ tm.sources[q.course] }}</figcaption></figure>{% endunless %}{% endfor %}</div></section>
+{%- endfor %}
+<p class="meta">Selected comments from anonymous end-of-term evaluations, quoted word for word.</p></section>
+<section aria-labelledby="h-crs"><h2 id="h-crs">Courses</h2>
+{%- for c in site.data.teaching.courses %}
+<div class="course"><h3>{{ c.code }}, {{ c.title }}</h3><p class="meta">{{ c.role }}, {{ c.school }}. {{ c.terms }}.</p><p>{{ c.about }}</p></div>
+{%- endfor %}
 </section>

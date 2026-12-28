@@ -10,7 +10,8 @@ redirect_from:
   - /files/cv.pdf/
 ---
 {%- assign cv = site.data.cv -%}
-<section class="opener"><h1>Curriculum vitae.</h1><p class="lede"><a class="pill" href="{{ site.author.cv | relative_url }}">Download the PDF</a></p></section>
+<h1>Curriculum vitae</h1>
+<p><a class="btn dark" href="{{ site.author.cv | relative_url }}">Download the PDF</a></p>
 <div class="spec">
 <section class="row"><h2>Appointment</h2><div>{% for r in cv.appointments %}<p class="it"><b>{{ r.what }}</b>{% if r.when %}<span class="when">{{ r.when }}</span>{% endif %}{% if r.where %}<br>{{ r.where }}{% endif %}{% if r.place %}, {{ r.place }}{% endif %}</p>{% endfor %}</div></section>
 <section class="row"><h2>Education</h2><div>{% for r in cv.education %}<p class="it"><b>{{ r.what }}</b>{% if r.when %}<span class="when">{{ r.when }}</span>{% endif %}{% if r.where %}<br>{{ r.where }}{% endif %}{% if r.place %}, {{ r.place }}{% endif %}</p>{% endfor %}</div></section>

@@ -4,69 +4,90 @@ redirect_from:
   - /about/
   - /about.html
 ---
-{%- assign a = site.author -%}
 {%- assign lead = site.data.testimonials.lead -%}
-{%- for r in site.data.teaching.ratings %}{% for s in r.scales %}{% for i in s.items %}{% if i.featured %}{% assign star = i %}{% assign bench = s.benchmark %}{% assign top = s.max %}{% endif %}{% endfor %}{% endfor %}{% endfor -%}
-<section class="slide hero" data-slide>
-  <img src="{{ '/images/portrait-stage.webp' | relative_url }}" width="1354" height="1960" alt="Portrait of {{ a.name }}" fetchpriority="high">
-  <div class="title">
-    <h1>{{ a.name }}</h1>
-    <p>{{ a.role }} of {{ a.department }}<br>{{ a.university }}</p>
-    <button class="play" type="button" data-play hidden>Play as a keynote</button>
-  </div>
+{%- assign pub = site.data.papers | where: "group", "published" | first -%}
+{%- for r in site.data.teaching.ratings %}{% for s in r.scales %}{% for i in s.items %}{% if i.featured %}{% assign star = i %}{% assign bench = s.benchmark %}{% assign top = s.max %}{% assign course = r.short %}{% endif %}{% endfor %}{% endfor %}{% endfor -%}
+<section class="intro">
+  <p class="big">I help hospitals and service systems decide how to use what they never have enough of: specialists, nurses, and time.</p>
+  <p>I start from real data, such as insurance claims and hospital records, and build models that lead to a decision someone can use. My tools are causal inference, stochastic modeling, simulation, and Bayesian learning. I finished my Ph.D. at Indiana University’s Kelley School of Business in 2026.</p>
+  <ul class="facts">
+    <li><b>Published in <i>{{ pub.venue }}</i></b><span><a href="{{ '/publications/' | relative_url }}#{{ pub.id }}">{{ pub.title }}</a>, 2026</span></li>
+    <li><b>Three papers in review or revision</b><span>At <i>Management Science</i>, <i>M&amp;SOM</i>, and <i>Production and Operations Management</i></span></li>
+    <li><b>Selected to present at two conferences in 2025</b><span>Midwest Health Economics Conference, and Life Sciences and Healthcare Research Conference</span></li>
+    <li><b>Rated {{ star.score }} out of {{ top }} for teaching methods</b><span>{{ course }}. {{ bench }}: {{ star.avg }}</span></li>
+  </ul>
 </section>
 
-<section class="slide never" data-slide data-lines>
-  <h2><span>Never enough doctors.</span> <span>Never enough nurses.</span> <span>Never enough hours.</span></h2>
-  <p>I study how to use the ones we have.</p>
+<section class="models" aria-labelledby="h-models">
+  <div class="lead"><h2 id="h-models">Four of my papers, as models you can run</h2>
+  <p>Each one runs live in your browser. They are simplified illustrations with made-up numbers. The findings under them come from the papers.</p></div>
+
+  <article class="model" id="pain">
+    <h3>When should a patient in pain see a specialist?</h3>
+    <p class="ask">Drag the white handle. Taller lines mean more health care visits, and the red tips are the visits a specialist saves. In this sketch, an earlier visit saves more.</p>
+    <div class="panel pain" data-model="pain">
+      <div class="view"><canvas aria-hidden="true"></canvas><img class="still" src="{{ '/images/still-pain.webp' | relative_url }}" alt="Chart of health care visits building up after pain begins and settling after a specialist steps in">
+        <span class="tag" aria-hidden="true">Specialist</span>
+        <input type="range" min="2" max="21" value="4" step="any" autocomplete="off" aria-label="When the patient first sees a specialist"></div>
+      <canvas data-plot aria-hidden="true"></canvas>
+      <div class="ctl">{% include pause.html %}<p class="read">First specialist visit: <output aria-live="off">Month 4</output></p></div>
+    </div>
+    <p class="find">Over two years, patients with new chronic pain who saw a pain specialist early, within their first six visits, had about 23% fewer visits, 12% lower costs, and 10% fewer surgeries. They were somewhat more likely to be prescribed an opioid, but at lower doses.</p>
+    <p class="how">In 2019, insurers in several states made the first few physical therapy visits free, and more patients then saw a specialist early. We use that change to measure what early specialist care does (difference-in-differences with an instrumental variable).</p>
+    {% include cite.html id="early-pain" fn="visitsInMonth" %}
+  </article>
+
+  <article class="model" id="nurses">
+    <h3>How do you staff a hospital when the nurses can get sick too?</h3>
+    <p class="ask">Dots are nurses and squares are patients. Red squares are infected patients. An amber nurse is infected but shows no symptoms yet; a red nurse is off sick. Let nurses work both units and watch where the infection goes.</p>
+    <div class="panel nurses" data-model="nurses">
+      <div class="view"><canvas aria-hidden="true"></canvas><img class="still" src="{{ '/images/still-nurses.webp' | relative_url }}" alt="Paths of twelve nurses moving between patients in two hospital units, some of them infected"></div>
+      <canvas data-plot aria-hidden="true"></canvas>
+      <div class="ctl">{% include pause.html %}
+        <fieldset><legend>Where nurses work</legend><label><input type="radio" name="policy" value="one" checked><span>One unit each</span></label><label><input type="radio" name="policy" value="both"><span>Both units</span></label></fieldset>
+        <label class="slide"><span>Infection chance per visit <output aria-live="off">20%</output></span><input type="range" min="10" max="60" value="20" step="5" aria-label="Infection chance per visit"></label>
+        <p class="read" data-read>Simulating an outbreak</p></div>
+    </div>
+    <p class="find">Isolating infected patients is not enough. In simulations built on COVID-19 hospital data, that alone cut nurse infections by about 5%. Giving those patients their own fixed group of nurses cut infection-driven absence by 16%, and the right number of patients per nurse, neither too many nor too few, by up to 25%.</p>
+    <p class="how">We model who meets whom in the hospital and estimate which nurses are infected before they show symptoms (a dynamic random graph model), using data from the IU Health hospital system. The model above is simpler: infection passes only between nurses and patients. The paper also covers spread between nurses and from the community.</p>
+    {% include cite.html id="nurse-staffing" fn="visit" %}
+  </article>
+
+  <article class="model" id="hotels">
+    <h3>When should hotel room attendants start work?</h3>
+    <p class="ask">A window lights up when its room is clean. Pick the dashed square in the grid to start everyone at 8:00, then watch the line at the front door.</p>
+    <div class="panel hotel" data-model="hotel">
+      <div class="view"><canvas aria-hidden="true"></canvas><img class="still" src="{{ '/images/still-hotel.webp' | relative_url }}" alt="Hotel front at dusk, with a lit window for every room that is clean"></div>
+      <canvas data-plot aria-hidden="true"></canvas>
+      <div class="ctl">{% include pause.html %}
+        <label class="slide"><span>Attendants starting later <output aria-live="off">5 of 8</output></span><input type="range" min="0" max="8" value="5" step="1" aria-label="Attendants starting later"></label>
+        <label class="slide"><span>Their start time <output aria-live="off">11:30 am</output></span><input type="range" min="8" max="13" value="11.5" step="0.5" aria-label="Their start time"></label>
+        <p class="read"><span data-clock>8:20 pm, no one waiting</span><br><b data-read role="status">Whole day: no one waits</b></p></div>
+    </div>
+    <p class="find">Hotels commonly start every room attendant at 8:00 am. With data from a large city-center hotel, we find that two morning start times may virtually eliminate guest waiting.</p>
+    <p class="how">A shift planning model with random departures and arrivals, and a heuristic that gets close to the best schedule quickly.</p>
+    {% include cite.html id="turnaround" fn="hotelDay" %}
+  </article>
+
+  <article class="model" id="learning">
+    <h3>Which customer comes first when you are still learning what they are worth?</h3>
+    <p class="ask">The dots are customers in line. Each curve is what the manager believes about one type, and it sharpens with every customer served. The dashed line is the true value, which the manager can’t see. The chart compares learning with ranking the types once, on a first guess.</p>
+    <div class="panel learning" data-model="learning">
+      <div class="view"><canvas aria-hidden="true"></canvas><img class="still" src="{{ '/images/still-learning.webp' | relative_url }}" alt="Three belief curves, each narrowing around the true value of one customer type"></div>
+      <canvas data-plot aria-hidden="true"></canvas>
+      <div class="ctl">{% include pause.html %}<button class="btn" type="button" data-new>Try new customers</button><p class="read" data-read>Customers served: 14</p></div>
+    </div>
+    <p class="find">When a manager is still learning what a class of customers is worth, a longer queue makes serving them more attractive. In traditional scheduling models, the length of the line often plays no part in who goes first.</p>
+    <p class="how">Each customer type gets a score that updates as the manager learns (a restless bandit with Bayesian updating). The model above uses a simpler standard rule, Thompson sampling, plus a small bonus for longer lines. The bonus only tips close calls, so a low-value type can still have the longest line.</p>
+    {% include cite.html id="bayesian-scheduling" fn="nextCustomer" %}
+  </article>
+  <p class="more"><a href="{{ '/publications/' | relative_url }}">All {{ site.data.papers.size }} papers, with abstracts and citations</a></p>
 </section>
 
-<section class="slide show s-wave" id="pain" data-slide aria-labelledby="h-pain">
-  <div class="say"><h2 id="h-pain">When should the specialist step in?</h2>
-    <p>Pain comes in, and visits pile up. Drag the specialist earlier. The faint lines are the visits that never happen.</p></div>
-  {% include demo.html kind="wave" %}
-  {% include ctl.html %}
-</section>
-
-<section class="slide point" data-slide>
-  <h2>Fewer surgeries.<br>Fewer visits.<br>Lower costs.</h2>
-  <div class="foot"><p>That is what we find in insurance claims when patients with new chronic pain see a pain specialist early.</p>
-  {% include ref.html id="early-pain" %}</div>
-</section>
-
-<section class="slide show s-trails" id="staffing" data-slide aria-labelledby="h-staff">
-  <div class="say"><h2 id="h-staff">Who takes care of the&nbsp;nurses?</h2>
-    <p>Every line of light is a nurse on shift. Red means infected, often before anyone can tell.</p></div>
-  {% include demo.html kind="trails" %}
-  {% include ctl.html name="staff" legend="Where nurses work" a="fixed" alabel="One unit each" b="float" blabel="Both units" %}
-</section>
-
-<section class="slide figure" data-slide>
-  <h2><span class="pre">Up to</span> <b>25%</b> <span class="post">less infection-driven nurse&nbsp;absence.</span></h2>
-  <div class="foot"><p>In simulations built on <span class="nb">COVID-19</span> hospital data, the change came from setting the right number of patients per nurse: neither too many nor too few.</p>
-  {% include ref.html id="nurse-staffing" %}</div>
-</section>
-
-<section class="slide show s-hotel" id="service" data-slide aria-labelledby="h-service">
-  <div class="say"><h2 id="h-service">Your room is ready.</h2>
-    <p>Each window lights up when its room is clean. Now start everyone at 8:00&nbsp;am and watch the front door.</p></div>
-  {% include demo.html kind="hotel" %}
-  {% include ctl.html name="hotel" legend="When room attendants start" a="two" alabel="Two start times" b="one" blabel="Everyone at 8:00" clock=true %}
-</section>
-
-<section class="slide point" data-slide>
-  <h2>Two start times.<br>Almost no waiting.</h2>
-  <div class="foot"><p>Hotels commonly start every room attendant at 8:00&nbsp;am. Using data from a large city-center hotel, we find that two morning start times may virtually eliminate guest waiting.</p>
-  {% include ref.html id="turnaround" %}
-  <p class="more"><a href="{{ '/publications/' | relative_url }}">See all {{ site.data.papers.size }} papers</a></p></div>
-</section>
-
-<section class="slide omt" data-slide><h2>One more thing.</h2></section>
-
-<section class="slide light teach" id="teaching" data-slide aria-labelledby="h-teach">
-  <h2 id="h-teach">I teach.</h2>
+<section class="teach" id="teaching" aria-labelledby="h-teach">
+  <h2 id="h-teach">Teaching</h2>
   <blockquote><p>“{{ lead.text }}”</p></blockquote>
-  <p class="src">Student comment, {{ site.data.testimonials.sources[lead.course] }}</p>
-  <div class="nums"><p><b>{{ star.score }}</b><span>out of {{ top }}, for teaching methods that helped students understand</span></p><p class="vs"><b>{{ star.avg }}</b><span>{{ bench }}</span></p></div>
-  <p class="more"><a href="{{ '/teaching/' | relative_url }}">Hear it from the students</a></p>
+  <p class="meta">Student comment, {{ site.data.testimonials.sources[lead.course] }}</p>
+  <p>I teach business analytics the way it gets used: we build the model together in class, then students build their own.</p>
+  <p class="more"><a href="{{ '/teaching/' | relative_url }}">Ratings and student comments</a></p>
 </section>

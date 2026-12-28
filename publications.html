@@ -1,5 +1,5 @@
 ---
-title: Research
+title: Papers
 kind: research
 permalink: /publications/
 description: "Papers by Buyun Li on pain operations management, infection-aware nurse staffing, and service operations, with plain-language findings, abstracts, and preprints."
@@ -12,25 +12,27 @@ redirect_from:
   - /publications/2023-paper3/
   - /publications/2023-paper4/
 ---
-{%- assign words = "No,One,Two,Three,Four,Five,Six,Seven,Eight,Nine,Ten,Eleven,Twelve" | split: "," -%}
-{%- assign n = site.data.papers.size -%}
 {%- assign n1 = site.data.papers | where: "group", "published" %}{% assign n2 = site.data.papers | where: "group", "review" %}{% assign n3 = site.data.papers | where: "group", "progress" -%}
-<section class="opener">
-  <h1>{{ words[n] | default: n }} papers.<br>Three questions.</h1>
-  <p class="lede">I work on healthcare operations and service operations, using causal inference on large-scale data, stochastic modeling, and Bayesian learning.</p>
-</section>
-<div class="filters" role="group" aria-label="Filter papers by status" hidden>
-  <button type="button" data-filter="all" aria-pressed="true">All {{ n }}</button><button type="button" data-filter="published" aria-pressed="false">Published {{ n1.size }}</button><button type="button" data-filter="review" aria-pressed="false">In review or revision {{ n2.size }}</button><button type="button" data-filter="progress" aria-pressed="false">In progress {{ n3.size }}</button>
-</div>
+<h1>Papers</h1>
+<p class="big">Healthcare operations and service operations, with causal inference on large-scale data, stochastic modeling, and Bayesian learning.</p>
+<div class="filters" role="group" aria-label="Filter papers by status" hidden><button type="button" data-filter="all" aria-pressed="true">All {{ site.data.papers.size }}</button><button type="button" data-filter="published" aria-pressed="false">Published {{ n1.size }}</button><button type="button" data-filter="review" aria-pressed="false">In review or revision {{ n2.size }}</button><button type="button" data-filter="progress" aria-pressed="false">In progress {{ n3.size }}</button></div>
 <p class="sr" role="status" id="filter-status"></p>
 {%- for t in site.data.themes %}
 {%- assign ps = site.data.papers | where: "theme", t.id %}
-<section class="cat" id="{{ t.id }}" aria-labelledby="c-{{ t.id }}">
-  <div class="band">
-    {%- if t.id == "pain" %}{% include demo.html kind="wave" bare=true %}{% elsif t.id == "staffing" %}{% include demo.html kind="trails" bare=true %}{% else %}{% include demo.html kind="hotel" bare=true %}{% endif %}
-    <div class="over"><h2 id="c-{{ t.id }}">{{ t.question }}</h2><p>{{ t.name }}</p></div>
-    <button class="pause" type="button" data-pause aria-pressed="false" aria-label="Pause motion"><i aria-hidden="true"></i></button>
-  </div>
-  <ul class="papers">{% for p in ps %}{% include paper.html p=p %}{% endfor %}</ul>
+<section class="theme" id="{{ t.id }}" aria-labelledby="c-{{ t.id }}"><h2 id="c-{{ t.id }}">{{ t.name }}</h2>
+  <p class="ask">{{ t.question }}</p>
+  <ul class="papers">{% for p in ps %}
+  <li class="paper" id="{{ p.id }}" data-group="{{ p.group }}">
+    <h3>{{ p.title }}</h3>
+    <p class="meta">{% include authors.html authors=p.authors %}</p>
+    <p class="meta"><b>{{ p.status }}</b>{% if p.venue %}, <i>{{ p.venue }}</i>{% if p.detail %}{% if p.group == "published" %} {% else %}, {% endif %}{{ p.detail }}{% endif %}{% endif %}{% if p.honor %}<br>{{ p.honor }}{% endif %}</p>
+    {%- if p.takeaway %}<p class="take">{{ p.takeaway }}</p>{% endif %}
+    {%- if p.links or p.model %}<p class="lnk">{% for l in p.links %}<a href="{{ l.url | relative_url }}">{{ l.label }}<span class="sr">, {{ p.title }}</span></a>{% endfor %}{% if p.model %}<a href="{{ '/' | relative_url }}#{{ p.model }}">Run the model<span class="sr">, {{ p.title }}</span></a>{% endif %}</p>{% endif %}
+    {%- if p.abstract or p.talks or p.bibtex %}<div class="open">
+      {%- if p.abstract %}<details><summary>Abstract</summary><p>{{ p.abstract }}</p></details>{% endif %}
+      {%- if p.talks %}<details><summary>Talks</summary><ul>{% for k in p.talks %}<li>{{ k.event }}, {{ k.place }}, {{ k.year }}</li>{% endfor %}</ul></details>{% endif %}
+      {%- if p.bibtex %}<details><summary>Cite</summary><pre tabindex="0"><code>{{ p.bibtex | escape }}</code></pre><button type="button" class="copy" hidden>Copy BibTeX</button></details>{% endif %}
+    </div>{% endif %}
+  </li>{% endfor %}</ul>
 </section>
 {%- endfor %}

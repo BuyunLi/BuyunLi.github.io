@@ -1,2 +1,0 @@
-{%- assign p = site.data.papers | where: "id", include.id | first -%}
-<p class="ref"><a href="{{ '/publications/' | relative_url }}#{{ p.id }}">{{ p.title }}</a><br>{{ p.status }}{% if p.venue %}, <i>{{ p.venue }}</i>{% if p.group == "published" %}, {{ p.detail | split: ". " | first }}{% endif %}{% endif %}</p>
