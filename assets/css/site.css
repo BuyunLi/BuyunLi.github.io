@@ -102,6 +102,7 @@ main>h1{font-size:clamp(36px,4vw,56px)}main>h1+.big{margin-top:16px}main>h1+p .b
   .rate,.rate tbody,.rate tr{display:block}.rate thead{display:none}.rate tr{display:grid;grid-template-columns:1fr auto auto;gap:4px 14px;padding:12px 0;align-items:center}.rate tbody th{grid-column:1/-1;width:auto;padding:0}.rate td{padding:0}.rate td:not(.plot){width:auto}.rate td:last-child::before{content:"avg "}
   .row:where(section){grid-template-columns:1fr}.it{padding-right:0}.it .when{position:static;display:block;text-align:left}
 }
+@media (max-width:350px){.side nav{gap:0 12px}.side nav a{font-size:15.5px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media (forced-colors:active){canvas,.trk,.trk i,fieldset span,.pause i,.photo{forced-color-adjust:none}}
 @media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.page{display:block;padding:0}.side{position:static;height:auto;padding:0}.side nav,.side .reach,.ctl,.filters,.code,.skip,.panel{display:none!important}.body{padding-top:20px}.paper,figure,.it,tr,.model{break-inside:avoid}h1,h2,h3{break-after:avoid}}
